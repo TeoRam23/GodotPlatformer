@@ -306,7 +306,7 @@ text = "Display"
 [node name="BoxVideoSettings" type="VBoxContainer" parent="ScrollVideo/BoxVideo"]
 custom_minimum_size = Vector2(379.22, 0)
 layout_mode = 2
-theme_override_constants/separation = -5
+theme_override_constants/separation = 3
 
 [node name="HBoxScreenSize" type="HBoxContainer" parent="ScrollVideo/BoxVideo/BoxVideoSettings"]
 layout_mode = 2
@@ -332,6 +332,14 @@ popup/item_2/id = 2
 popup/item_3/text = "Windowed: 640x360"
 popup/item_3/id = 3
 script = ExtResource("8_2fjbd")
+
+[node name="true_colors" type="CheckButton" parent="ScrollVideo/BoxVideo/BoxVideoSettings"]
+layout_mode = 2
+focus_mode = 0
+theme = SubResource("Theme_rdlvj")
+button_pressed = true
+text = "True Colors"
+script = ExtResource("3_lsjbt")
 
 [node name="ScrollAudio" type="ScrollContainer" parent="."]
 visible = false

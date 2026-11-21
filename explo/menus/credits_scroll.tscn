@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://cleno16egsrqm"]
 
 [ext_resource type="Script" uid="uid://0d8b58v28hr" path="res://explo/menus/credits_scroll.gd" id="1_sfhf0"]
-[ext_resource type="PackedScene" uid="uid://b4v32h58y4ln7" path="res://explo/menus/start_screen.tscn" id="2_0op6b"]
+[ext_resource type="PackedScene" uid="uid://urp3w6vehxpx" path="res://explo/menus/TrueColorFilter.tscn" id="2_0op6b"]
 [ext_resource type="Theme" uid="uid://orfmj4nnrmfj" path="res://explo/menus/label_theme.tres" id="2_hpqrj"]
 [ext_resource type="Texture2D" uid="uid://dpgmioevs0ops" path="res://assets/baksplodder/start.png" id="3_0op6b"]
 
@@ -33,7 +33,8 @@ Button/styles/pressed = SubResource("StyleBoxEmpty_lme3d")
 
 [node name="CreditsScroll" type="Node2D"]
 script = ExtResource("1_sfhf0")
-next_screen = ExtResource("2_0op6b")
+
+[node name="TrueColorFilter" parent="." instance=ExtResource("2_0op6b")]
 
 [node name="CreditsContainer" type="VBoxContainer" parent="."]
 offset_top = 360.0

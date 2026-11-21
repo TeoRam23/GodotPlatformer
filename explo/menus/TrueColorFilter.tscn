@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://urp3w6vehxpx"]
+
+[ext_resource type="Script" uid="uid://dw8t1hdrewcs7" path="res://explo/menus/true_color_filter.gd" id="1_5l42d"]
+[ext_resource type="Shader" uid="uid://bvstso2gc4cjn" path="res://explo/menus/TrueColorFilter.gdshader" id="1_u88dp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5l42d"]
+shader = ExtResource("1_u88dp")
+shader_parameter/active = true
+shader_parameter/strength = 0.3330000158175
+shader_parameter/brightness_compensation = 1.0
+
+[node name="TrueColorFilter" type="CanvasLayer"]
+layer = 99999
+script = ExtResource("1_5l42d")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_5l42d")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1

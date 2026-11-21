@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://b4v32h58y4ln7"]
+[gd_scene load_steps=13 format=3 uid="uid://b4v32h58y4ln7"]
 
 [ext_resource type="Script" uid="uid://dybfaacu0tgum" path="res://explo/menus/start_screen.gd" id="1_ftw5e"]
 [ext_resource type="Texture2D" uid="uid://dpgmioevs0ops" path="res://assets/baksplodder/start.png" id="1_y5tdk"]
+[ext_resource type="PackedScene" uid="uid://urp3w6vehxpx" path="res://explo/menus/TrueColorFilter.tscn" id="2_42bs3"]
 [ext_resource type="Theme" uid="uid://cfuoqyle7q3jc" path="res://explo/menus/pause_theme2.tres" id="3_u7mx0"]
 [ext_resource type="PackedScene" uid="uid://bx46b5orfgs0" path="res://explo/menus/button_audio_parent.tscn" id="4_33e1m"]
 [ext_resource type="PackedScene" uid="uid://dpo2jb0120xxp" path="res://explo/menus/settings/settings_menu.tscn" id="4_lffss"]
@@ -15,6 +16,8 @@
 
 [node name="StartScreen" type="Node2D" groups=["StartScreen"]]
 script = ExtResource("1_ftw5e")
+
+[node name="TrueColorFilter" parent="." instance=ExtResource("2_42bs3")]
 
 [node name="MainCanvas" type="CanvasLayer" parent="."]
 

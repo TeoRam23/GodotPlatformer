@@ -157,7 +157,7 @@ initial_velocity_max = 15.0
 scale_amount_min = 0.1
 scale_amount_max = 0.35
 scale_amount_curve = SubResource("Curve_e1d3g")
-color = Color(0.662745, 0.552941, 0.756863, 1)
+color = Color(0.7058824, 0.58431375, 0.80784315, 1)
 color_ramp = SubResource("Gradient_4yxd6")
 
 [node name="Timer" type="Timer" parent="."]
