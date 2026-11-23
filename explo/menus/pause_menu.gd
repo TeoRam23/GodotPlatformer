@@ -12,6 +12,7 @@ var title = "default"
 
 const jeffrey_theme = preload("uid://cfuoqyle7q3jc")
 const johnny_theme = preload("uid://cci7qdm1rnxr4")
+const bushy_theme = preload("uid://bxwroaq4acvgr")
 
 var i_am_paused = false
 
@@ -91,4 +92,9 @@ func johnnify():
 		continue_butt.theme = johnny_theme
 		main_menu_butt.theme = johnny_theme
 		back_to_hub_butt.theme = johnny_theme
+	elif VariableManager.character_id == 2:
+		number_label.add_theme_color_override("font_color", Color(0.376, 0.667, 0.0))
+		continue_butt.theme = bushy_theme
+		main_menu_butt.theme = bushy_theme
+		back_to_hub_butt.theme = bushy_theme
 	

@@ -93,6 +93,8 @@ anti_aliasing = false
 
 [sub_resource type="Theme" id="Theme_rdlvj"]
 CheckButton/colors/font_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_focus_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_hover_color = Color(1, 1, 1, 1)
 CheckButton/constants/h_separation = 4
 CheckButton/icons/checked = ExtResource("3_isgqd")
 CheckButton/icons/unchecked = ExtResource("4_2fjbd")
@@ -118,6 +120,7 @@ OptionButton/styles/normal = SubResource("StyleBoxFlat_2fjbd")
 OptionButton/styles/pressed = SubResource("StyleBoxFlat_2fjbd")
 PopupMenu/colors/font_color = Color(1, 1, 1, 1)
 PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_separator_color = Color(1, 1, 1, 1)
 PopupMenu/icons/radio_checked = ExtResource("7_c22rk")
 PopupMenu/icons/radio_unchecked = ExtResource("8_c22rk")
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_c22rk")
@@ -333,6 +336,8 @@ popup/item_3/text = "Windowed: 640x360"
 popup/item_3/id = 3
 script = ExtResource("8_2fjbd")
 
+[node name="ButtonAudioParent" parent="ScrollVideo/BoxVideo/BoxVideoSettings/HBoxScreenSize/screen_size" instance=ExtResource("10_o435n")]
+
 [node name="true_colors" type="CheckButton" parent="ScrollVideo/BoxVideo/BoxVideoSettings"]
 layout_mode = 2
 focus_mode = 0
@@ -340,6 +345,8 @@ theme = SubResource("Theme_rdlvj")
 button_pressed = true
 text = "True Colors"
 script = ExtResource("3_lsjbt")
+
+[node name="ButtonAudioParent" parent="ScrollVideo/BoxVideo/BoxVideoSettings/true_colors" instance=ExtResource("10_o435n")]
 
 [node name="ScrollAudio" type="ScrollContainer" parent="."]
 visible = false
@@ -537,6 +544,8 @@ theme = SubResource("Theme_rdlvj")
 text = "Show Death Counter"
 script = ExtResource("3_lsjbt")
 
+[node name="ButtonAudioParent" parent="ScrollGameplay/BoxGameplay/BoxStatsSettings" instance=ExtResource("10_o435n")]
+
 [node name="LabelMouseSettings" type="Label" parent="ScrollGameplay/BoxGameplay"]
 layout_mode = 2
 theme = SubResource("Theme_rdlvj")
@@ -560,6 +569,8 @@ focus_mode = 0
 theme = SubResource("Theme_rdlvj")
 text = "Remember cursor position"
 script = ExtResource("3_lsjbt")
+
+[node name="ButtonAudioParent" parent="ScrollGameplay/BoxGameplay/BoxMouseSettings" instance=ExtResource("10_o435n")]
 
 [node name="ScrollControls" type="ScrollContainer" parent="."]
 visible = false
@@ -598,6 +609,8 @@ theme = SubResource("Theme_rdlvj")
 text = "Constant Throwing"
 script = ExtResource("3_lsjbt")
 
+[node name="ButtonAudioParent" parent="ScrollControls/BoxControls/BoxControlChallenges" instance=ExtResource("10_o435n")]
+
 [node name="LabelWorldChallenges" type="Label" parent="ScrollControls/BoxControls"]
 layout_mode = 2
 theme = SubResource("Theme_rdlvj")
@@ -614,6 +627,8 @@ focus_mode = 0
 theme = SubResource("Theme_rdlvj")
 text = "Zero Gravity"
 script = ExtResource("3_lsjbt")
+
+[node name="ButtonAudioParent" parent="ScrollControls/BoxControls/BoxWorldChallenges" instance=ExtResource("10_o435n")]
 
 [node name="TabContainer" type="TabContainer" parent="."]
 visible = false
@@ -794,6 +809,8 @@ button_pressed = true
 action_mode = 0
 text = "Video"
 
+[node name="ButtonAudioParent" parent="ButtVideo" instance=ExtResource("10_o435n")]
+
 [node name="ButtAudio" type="Button" parent="."]
 offset_left = 211.0
 offset_top = 26.0
@@ -806,6 +823,8 @@ theme_override_font_sizes/font_size = 8
 toggle_mode = true
 action_mode = 0
 text = "Audio "
+
+[node name="ButtonAudioParent" parent="ButtAudio" instance=ExtResource("10_o435n")]
 
 [node name="ButtGameplay" type="Button" parent="."]
 offset_left = 320.0
@@ -821,6 +840,8 @@ action_mode = 0
 text = "Gameplay
 "
 
+[node name="ButtonAudioParent" parent="ButtGameplay" instance=ExtResource("10_o435n")]
+
 [node name="ButtControls" type="Button" parent="."]
 offset_left = 429.0
 offset_top = 26.0
@@ -834,11 +855,24 @@ toggle_mode = true
 action_mode = 0
 text = "Challenges "
 
+[node name="ButtonAudioParent" parent="ButtControls" instance=ExtResource("10_o435n")]
+
+[connection signal="item_selected" from="ScrollVideo/BoxVideo/BoxVideoSettings/HBoxScreenSize/screen_size" to="ScrollVideo/BoxVideo/BoxVideoSettings/HBoxScreenSize/screen_size/ButtonAudioParent" method="_on_pressed" unbinds=1]
+[connection signal="pressed" from="ScrollVideo/BoxVideo/BoxVideoSettings/HBoxScreenSize/screen_size" to="ScrollVideo/BoxVideo/BoxVideoSettings/HBoxScreenSize/screen_size/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollVideo/BoxVideo/BoxVideoSettings/true_colors" to="ScrollVideo/BoxVideo/BoxVideoSettings/true_colors/ButtonAudioParent" method="_on_pressed"]
 [connection signal="drag_ended" from="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerGeneralAudio/general_audio" to="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerGeneralAudio/general_audio" method="_on_drag_ended"]
 [connection signal="drag_ended" from="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerMusicAudio/music_audio" to="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerMusicAudio/music_audio" method="_on_drag_ended"]
 [connection signal="drag_ended" from="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerSfxAudio/sfx_audio" to="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerSfxAudio/sfx_audio" method="_on_drag_ended"]
 [connection signal="drag_ended" from="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerDeathAudio/death_audio" to="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerDeathAudio/death_audio" method="_on_drag_ended"]
 [connection signal="drag_ended" from="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerPelletAudio/pellet_audio" to="ScrollAudio/BoxAudio/BoxAudioSettings/ContainerPelletAudio/pellet_audio" method="_on_drag_ended"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_game_timer" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_level_timer" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_death_counter" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxMouseSettings/locked_cursor" to="ScrollGameplay/BoxGameplay/BoxMouseSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxMouseSettings/remember_cursor_position" to="ScrollGameplay/BoxGameplay/BoxMouseSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollControls/BoxControls/BoxControlChallenges/no_walking" to="ScrollControls/BoxControls/BoxControlChallenges/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollControls/BoxControls/BoxControlChallenges/constant_throwing" to="ScrollControls/BoxControls/BoxControlChallenges/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollControls/BoxControls/BoxWorldChallenges/zero_gravity" to="ScrollControls/BoxControls/BoxWorldChallenges/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ButtSave2" to="." method="save_settings"]
 [connection signal="mouse_entered" from="ButtCancel" to="ButtCancel/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="ButtCancel" to="." method="close_screen"]
@@ -852,10 +886,14 @@ text = "Challenges "
 [connection signal="button_down" from="ButtVideo" to="." method="_on_butt_video_button_down"]
 [connection signal="button_up" from="ButtVideo" to="." method="_on_butt_video_button_up"]
 [connection signal="pressed" from="ButtVideo" to="." method="_on_butt_video_pressed"]
+[connection signal="pressed" from="ButtVideo" to="ButtVideo/ButtonAudioParent" method="_on_pressed"]
 [connection signal="toggled" from="ButtVideo" to="." method="_on_butt_video_toggled"]
 [connection signal="pressed" from="ButtAudio" to="." method="_on_butt_audio_pressed"]
+[connection signal="pressed" from="ButtAudio" to="ButtAudio/ButtonAudioParent" method="_on_pressed"]
 [connection signal="button_down" from="ButtGameplay" to="." method="_on_butt_gameplay_button_down"]
 [connection signal="button_up" from="ButtGameplay" to="." method="_on_butt_gameplay_button_up"]
 [connection signal="pressed" from="ButtGameplay" to="." method="_on_butt_gameplay_pressed"]
+[connection signal="pressed" from="ButtGameplay" to="ButtGameplay/ButtonAudioParent" method="_on_pressed"]
 [connection signal="toggled" from="ButtGameplay" to="." method="_on_butt_gameplay_toggled"]
 [connection signal="pressed" from="ButtControls" to="." method="_on_butt_controls_pressed"]
+[connection signal="pressed" from="ButtControls" to="ButtControls/ButtonAudioParent" method="_on_pressed"]

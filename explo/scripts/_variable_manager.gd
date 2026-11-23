@@ -46,6 +46,8 @@ static var end_deaths = 0
 static var all_levels_time = 0.0
 static var all_levels_deaths = 0
 
+static var bushy_activated = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -220,6 +222,7 @@ func save_variables():
 	file.store_var(end_deaths)
 	file.store_var(all_levels_time)
 	file.store_var(all_levels_deaths)
+	file.store_var(bushy_activated)
 	file.close()
 	#print(levels_completed)
 
@@ -269,6 +272,7 @@ func load_variables():
 	end_deaths = file.get_var()
 	all_levels_time = file.get_var()
 	all_levels_deaths = file.get_var()
+	bushy_activated = file.get_var()
 	
 	#print(levels_completed)
 	file.close()

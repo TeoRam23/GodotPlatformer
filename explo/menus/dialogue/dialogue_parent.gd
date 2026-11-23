@@ -11,6 +11,7 @@ extends CanvasLayer
 
 const THEME_JEFFREY = preload("uid://cfuoqyle7q3jc")
 const THEME_JOHNNY = preload("uid://cci7qdm1rnxr4")
+const THEME_BUSHY = preload("uid://bxwroaq4acvgr")
 
 var dialogue_boxes = []
 var dialogue_size = 0
@@ -96,13 +97,15 @@ func continue_box():
 		dialogue_box.theme = THEME_JEFFREY
 	elif dig.color == 1:
 		dialogue_box.theme = THEME_JOHNNY
+	elif dig.color == 2:
+		dialogue_box.theme = THEME_BUSHY
 	
 	# Jeg deler på 3 fordi det høres ut som en riktig mengde hå-er
 	voice_length = int(dig.text.length()/3)
 	talk(dig.color)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("start") or event.is_action_pressed("musL"):
+	if event.is_action_pressed("start") or event.is_action_released("musL"):
 		if running and !awaiting_answer:
 			continue_box()
 
@@ -119,6 +122,7 @@ func _on_button_no_pressed() -> void:
 
 
 func talk(voice):
+	if not running: return
 	if voice_length > 0:
 		if voice == 1:
 			audio_johnny.pitch_scale = randf_range(0.95, 1.05)

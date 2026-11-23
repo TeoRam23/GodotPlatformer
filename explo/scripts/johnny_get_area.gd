@@ -56,6 +56,7 @@ func _on_johnny_get_animation_animation_finished() -> void:
 	spacebar_indicator.hide_icon()
 	
 	get_tree().paused = false
+	#VariableManager.pausing_disabled = true
 	
 	if VariableManager.johnnies < 40:
 		johnny_get_dialogue.start()

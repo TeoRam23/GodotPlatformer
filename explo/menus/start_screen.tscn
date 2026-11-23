@@ -306,6 +306,8 @@ theme_override_font_sizes/font_size = 16
 text = "Savefile 1"
 horizontal_alignment = 1
 
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/SavefileBox/Savefile1" instance=ExtResource("4_33e1m")]
+
 [node name="Savefile2" type="TextureButton" parent="SavesCanvas/SavesControl/SavefileBox"]
 custom_minimum_size = Vector2(150, 164)
 layout_mode = 2
@@ -368,6 +370,8 @@ mouse_behavior_recursive = 1
 theme_override_font_sizes/font_size = 8
 text = "Deaths: 0"
 horizontal_alignment = 1
+
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/SavefileBox/Savefile2" instance=ExtResource("4_33e1m")]
 
 [node name="Savefile3" type="TextureButton" parent="SavesCanvas/SavesControl/SavefileBox"]
 custom_minimum_size = Vector2(150, 164)
@@ -433,13 +437,14 @@ theme_override_font_sizes/font_size = 8
 text = "Deaths: 0"
 horizontal_alignment = 1
 
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/SavefileBox/Savefile3" instance=ExtResource("4_33e1m")]
+
 [node name="SavefileArrow" type="Sprite2D" parent="SavesCanvas/SavesControl/SavefileBox"]
 visible = false
 position = Vector2(74, 179)
 texture = ExtResource("10_6ip36")
 
 [node name="ConfirmBox" type="VBoxContainer" parent="SavesCanvas/SavesControl"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -460,6 +465,8 @@ focus_mode = 0
 theme = ExtResource("3_u7mx0")
 text = "Continue"
 
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/ConfirmBox/ButtonContinue" instance=ExtResource("4_33e1m")]
+
 [node name="CopDelBox" type="HBoxContainer" parent="SavesCanvas/SavesControl/ConfirmBox"]
 layout_mode = 2
 theme_override_constants/separation = 6
@@ -472,12 +479,16 @@ theme = ExtResource("3_u7mx0")
 toggle_mode = true
 text = "Copy"
 
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonCopy" instance=ExtResource("4_33e1m")]
+
 [node name="ButtonDelete" type="Button" parent="SavesCanvas/SavesControl/ConfirmBox/CopDelBox"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("3_u7mx0")
 text = "Delete"
+
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonDelete" instance=ExtResource("4_33e1m")]
 
 [node name="DeleteControl" type="Control" parent="SavesCanvas/SavesControl"]
 visible = false
@@ -534,6 +545,8 @@ focus_mode = 0
 theme = ExtResource("3_u7mx0")
 text = "YES DELETE!!!"
 
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonYesDelete" instance=ExtResource("4_33e1m")]
+
 [node name="ButtonNoDelete" type="Button" parent="SavesCanvas/SavesControl/DeleteControl/DeletePanel"]
 layout_mode = 1
 anchors_preset = 2
@@ -545,6 +558,8 @@ grow_vertical = 0
 focus_mode = 0
 theme = ExtResource("3_u7mx0")
 text = "Actally, no."
+
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonNoDelete" instance=ExtResource("4_33e1m")]
 
 [node name="CopyControl" type="Control" parent="SavesCanvas/SavesControl"]
 visible = false
@@ -601,6 +616,8 @@ focus_mode = 0
 theme = ExtResource("3_u7mx0")
 text = "Yes, copy that"
 
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyYes" instance=ExtResource("4_33e1m")]
+
 [node name="ButtonCopyNo" type="Button" parent="SavesCanvas/SavesControl/CopyControl/CopyPanel"]
 layout_mode = 1
 anchors_preset = 2
@@ -612,6 +629,8 @@ grow_vertical = 0
 focus_mode = 0
 theme = ExtResource("3_u7mx0")
 text = "No, copy not"
+
+[node name="ButtonAudioParent" parent="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyNo" instance=ExtResource("4_33e1m")]
 
 [connection signal="mouse_entered" from="MainCanvas/Control/VBoxContainer/ButtonStart" to="MainCanvas/Control/VBoxContainer/ButtonStart/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="MainCanvas/Control/VBoxContainer/ButtonStart" to="." method="_on_button_start_pressed"]
@@ -625,13 +644,33 @@ text = "No, copy not"
 [connection signal="mouse_entered" from="MainCanvas/Control/VBoxContainer/ButtonQuit" to="MainCanvas/Control/VBoxContainer/ButtonQuit/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="MainCanvas/Control/VBoxContainer/ButtonQuit" to="." method="_on_button_quit_pressed"]
 [connection signal="pressed" from="MainCanvas/Control/VBoxContainer/ButtonQuit" to="MainCanvas/Control/VBoxContainer/ButtonQuit/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/SavefileBox/Savefile1" to="SavesCanvas/SavesControl/SavefileBox/Savefile1/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/SavefileBox/Savefile1" to="." method="_on_savefile_1_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/SavefileBox/Savefile1" to="SavesCanvas/SavesControl/SavefileBox/Savefile1/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/SavefileBox/Savefile2" to="SavesCanvas/SavesControl/SavefileBox/Savefile2/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/SavefileBox/Savefile2" to="." method="_on_savefile_2_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/SavefileBox/Savefile2" to="SavesCanvas/SavesControl/SavefileBox/Savefile2/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/SavefileBox/Savefile3" to="SavesCanvas/SavesControl/SavefileBox/Savefile3/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/SavefileBox/Savefile3" to="." method="_on_savefile_3_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/SavefileBox/Savefile3" to="SavesCanvas/SavesControl/SavefileBox/Savefile3/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/ConfirmBox/ButtonContinue" to="SavesCanvas/SavesControl/ConfirmBox/ButtonContinue/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/ConfirmBox/ButtonContinue" to="." method="_on_button_continue_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/ConfirmBox/ButtonContinue" to="SavesCanvas/SavesControl/ConfirmBox/ButtonContinue/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonCopy" to="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonCopy/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonCopy" to="." method="_on_button_copy_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonCopy" to="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonCopy/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonDelete" to="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonDelete/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonDelete" to="." method="_on_button_delete_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonDelete" to="SavesCanvas/SavesControl/ConfirmBox/CopDelBox/ButtonDelete/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonYesDelete" to="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonYesDelete/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonYesDelete" to="." method="_on_button_yes_delete_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonYesDelete" to="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonYesDelete/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonNoDelete" to="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonNoDelete/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonNoDelete" to="." method="_on_button_no_delete_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonNoDelete" to="SavesCanvas/SavesControl/DeleteControl/DeletePanel/ButtonNoDelete/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyYes" to="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyYes/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyYes" to="." method="_on_button_copy_yes_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyYes" to="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyYes/ButtonAudioParent" method="_on_pressed"]
+[connection signal="mouse_entered" from="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyNo" to="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyNo/ButtonAudioParent" method="_on_mouse_entered"]
 [connection signal="pressed" from="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyNo" to="." method="_on_button_copy_no_pressed"]
+[connection signal="pressed" from="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyNo" to="SavesCanvas/SavesControl/CopyControl/CopyPanel/ButtonCopyNo/ButtonAudioParent" method="_on_pressed"]
