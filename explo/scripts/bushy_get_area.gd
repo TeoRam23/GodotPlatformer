@@ -17,6 +17,9 @@ extends Area2D
 @onready var bushy_play_dialogue: CanvasLayer = $BushyPlayDialogue
 @onready var jeffrey_play_dialogue: CanvasLayer = $JeffreyPlayDialogue
 
+@onready var spacebar_indicator: Node2D = $SpacebarIndicator
+@onready var spacebar_indicator2: Node2D = $BushyNpcArea2/SpacebarIndicator
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	VariableManager.bushy_activated = false
@@ -65,7 +68,7 @@ func _on_bushy_get_animation_finished() -> void:
 	VariableManager.bushy_activated = true
 	VariableManager.save_variables()
 	set_up_bushy_npc()
-	#spacebar_indicator.hide_icon()
+	spacebar_indicator.hide_icon()
 	
 	get_tree().paused = false
 	
@@ -94,8 +97,20 @@ func play_bushy():
 
 
 func _on_body_entered(body: Node2D) -> void:
-	## show and hide spacebar indicator
-	pass
+	if not VariableManager.bushy_activated:
+		spacebar_indicator.show_icon()
+
+func _on_body_exited(body: Node2D) -> void:
+	if not VariableManager.bushy_activated:
+		spacebar_indicator.hide_icon()
+
+func _on_bushy_npc_area_2_body_entered(body: Node2D) -> void:
+	if VariableManager.bushy_activated:
+		spacebar_indicator2.show_icon()
+
+func _on_bushy_npc_area_2_body_exited(body: Node2D) -> void:
+	if VariableManager.bushy_activated:
+		spacebar_indicator2.hide_icon()
 
 
 
