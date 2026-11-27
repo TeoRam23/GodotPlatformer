@@ -53,7 +53,7 @@ func go_to_hub():
 
 func _on_button_start_pressed():
 	var tween = get_tree().create_tween().set_parallel(true)
-	tween.tween_property(start_art, "position:y", 270, 0.3)
+	tween.tween_property(start_art, "position:y", 180, 0.3)
 	tween.tween_property(start_art, "modulate:a", 0, 0.3)
 	tween.tween_property(v_box_container, "position:x", -400, 0.3)
 	main_control.propagate_call("set_mouse_filter", [Control.MOUSE_FILTER_IGNORE])
@@ -70,7 +70,7 @@ func _on_button_start_pressed():
 
 func hide_saves_menu():
 	var tween = get_tree().create_tween().set_parallel(true)
-	tween.tween_property(start_art, "position:y", 180.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(start_art, "position:y", 90.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(start_art, "modulate:a", 1, 0.5)
 	tween.tween_property(v_box_container, "position:x", 60.0, 1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	

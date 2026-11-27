@@ -1,12 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://b4v32h58y4ln7"]
+[gd_scene load_steps=15 format=3 uid="uid://b4v32h58y4ln7"]
 
 [ext_resource type="Script" uid="uid://dybfaacu0tgum" path="res://explo/menus/start_screen.gd" id="1_ftw5e"]
 [ext_resource type="PackedScene" uid="uid://urp3w6vehxpx" path="res://explo/menus/TrueColorFilter.tscn" id="2_42bs3"]
-[ext_resource type="Texture2D" uid="uid://dmo4tbtpn80ov" path="res://assets/Explo title test.png" id="3_42bs3"]
+[ext_resource type="Texture2D" uid="uid://cgaheo4e1i3np" path="res://assets/ExploTitleBacker.png" id="3_p6m07"]
 [ext_resource type="Theme" uid="uid://cfuoqyle7q3jc" path="res://explo/menus/pause_theme2.tres" id="3_u7mx0"]
 [ext_resource type="PackedScene" uid="uid://bx46b5orfgs0" path="res://explo/menus/button_audio_parent.tscn" id="4_33e1m"]
 [ext_resource type="PackedScene" uid="uid://dpo2jb0120xxp" path="res://explo/menus/settings/settings_menu.tscn" id="4_lffss"]
+[ext_resource type="Texture2D" uid="uid://dqcuqwlqbtpoy" path="res://assets/ExploTitleFronter.png" id="4_n6861"]
 [ext_resource type="Theme" uid="uid://orfmj4nnrmfj" path="res://explo/menus/label_theme.tres" id="4_qbg5i"]
+[ext_resource type="Texture2D" uid="uid://dx2hfbrcinmy2" path="res://assets/ExploTitleFront.png" id="5_b4nml"]
 [ext_resource type="Texture2D" uid="uid://brud0ncg04pii" path="res://assets/baksplodder/savefiles.png" id="7_aoaem"]
 [ext_resource type="Texture2D" uid="uid://b35apscsff3h1" path="res://assets/SavefileNormal.png" id="8_tlqkm"]
 [ext_resource type="Texture2D" uid="uid://bnqgvqkadpjdu" path="res://assets/SavefileHover.png" id="9_6ip36"]
@@ -29,9 +31,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="StartArt" type="Sprite2D" parent="MainCanvas/Control"]
+[node name="StartBack" type="Sprite2D" parent="MainCanvas/Control"]
 position = Vector2(320, 180)
-texture = ExtResource("3_42bs3")
+texture = ExtResource("3_p6m07")
+
+[node name="StartArt" type="Sprite2D" parent="MainCanvas/Control"]
+position = Vector2(320, 90)
+texture = ExtResource("4_n6861")
+
+[node name="StartFront" type="Sprite2D" parent="MainCanvas/Control"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("5_b4nml")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainCanvas/Control"]
 layout_mode = 0
