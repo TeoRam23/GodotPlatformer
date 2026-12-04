@@ -9,6 +9,10 @@ extends StaticBody2D
 @export var always_closed = false
 @export var force_full = false
 
+@onready var audio_tick: AudioStreamPlayer2D = $AudioTick
+var gate_ticks_bus = AudioServer.get_bus_index("GateTicks")
+@onready var audio_ticks_all: AudioStreamPlayer2D = $AudioTicksAll
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if always_closed:
@@ -39,19 +43,30 @@ func animate_opening():
 		keys_collected = 16
 	var will_open = true
 	
-	await get_tree().create_timer(0.150).timeout
+	await get_tree().create_timer(0.150, false).timeout
+	if keys_collected > 0:
+		audio_ticks_all.play()
 	for child in lock_container.get_children():
 		if keys_collected > 0:
 			child.visible = true
 			#child.modulate = Color(18.892, 18.892, 18.892)
+			
+			#var pitch_effect = AudioServer.get_bus_effect(gate_ticks_bus, 0)
+			#pitch_effect.pitch_scale = 0.3 + (0.7 / keys_collected)
+			##audio_tick.pitch_scale = 0.3 + (0.7 / keys_collected)
+			#audio_tick.play()
+			
 			keys_collected -= 1
-			await get_tree().create_timer(0.166).timeout
+			
+			
+			await get_tree().create_timer(0.166, false).timeout
 		else:
+			audio_ticks_all.stop()
 			will_open = false
 		print("still doing this")
 	
 	if will_open:
-		await get_tree().create_timer(0.834).timeout
+		await get_tree().create_timer(0.834, false).timeout
 		collision_gate.disabled = true
 		collision_area.disabled = true
 		sprite_2d.visible = false

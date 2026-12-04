@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://ba106fkgblj1p"]
+[gd_scene load_steps=11 format=3 uid="uid://ba106fkgblj1p"]
 
 [ext_resource type="Script" uid="uid://b41fmkabhqj3x" path="res://explo/scripts/gate_speed.gd" id="1_q6qnx"]
 [ext_resource type="Texture2D" uid="uid://b5053kl3x4yme" path="res://assets/SpeedrunGate2.png" id="2_uwr0q"]
 [ext_resource type="Texture2D" uid="uid://chwlnnp6flvql" path="res://assets/SpeedrunGateIcon2.png" id="3_tu2gh"]
+[ext_resource type="PackedScene" uid="uid://c8ww5ij3x8m3c" path="res://explo/scenes/audio_positional_2d.tscn" id="4_bgmha"]
+[ext_resource type="AudioStream" uid="uid://xirbybb6lnmm" path="res://assets/Sounds/gate-tick-32.wav" id="5_djw6y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5m04y"]
 size = Vector2(32, 64)
@@ -82,5 +84,8 @@ one_shot = true
 
 [node name="TimerLong" type="Timer" parent="."]
 one_shot = true
+
+[node name="AudioTick" parent="." instance=ExtResource("4_bgmha")]
+stream = ExtResource("5_djw6y")
 
 [connection signal="body_entered" from="PlayerArea" to="." method="_on_player_area_body_entered"]

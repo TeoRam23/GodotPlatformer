@@ -7,6 +7,7 @@
 script = ExtResource("1_o23xu")
 
 [node name="SpacebarIcon" type="Sprite2D" parent="."]
+process_mode = 3
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -7)
 texture = ExtResource("2_c8kkv")

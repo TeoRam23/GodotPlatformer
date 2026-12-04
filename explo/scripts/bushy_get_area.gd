@@ -56,6 +56,7 @@ func _input(event: InputEvent) -> void:
 			play_bushy()
 
 func activate_bushy():
+	spacebar_indicator.hide_icon()
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
 	bushy_get_animation.visible = true
@@ -68,7 +69,6 @@ func _on_bushy_get_animation_finished() -> void:
 	VariableManager.bushy_activated = true
 	VariableManager.save_variables()
 	set_up_bushy_npc()
-	spacebar_indicator.hide_icon()
 	
 	get_tree().paused = false
 	

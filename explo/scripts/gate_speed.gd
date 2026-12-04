@@ -11,6 +11,8 @@ extends StaticBody2D
 @onready var timer_short: Timer = $TimerShort
 @onready var timer_long: Timer = $TimerLong
 
+@onready var audio_tick: AudioStreamPlayer2D = $AudioTick
+
 @export var always_closed = false
 @export var force_full = false
 
@@ -39,6 +41,7 @@ func _on_player_area_body_entered(body: Node2D) -> void:
 	await timer_short.timeout
 	color_rect.color = Color(1.0, 1.0, 1.0, 1.0)
 	sprite_icon.visible = true
+	audio_tick.play()
 	timer_long.start()
 	await timer_long.timeout
 	

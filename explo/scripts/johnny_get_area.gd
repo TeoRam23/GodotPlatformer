@@ -42,6 +42,7 @@ func _input(event: InputEvent) -> void:
 			play_johnny()
 
 func activate_johnny():
+	spacebar_indicator.hide_icon()
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
 	johnny_get_animation.visible = true
@@ -53,7 +54,6 @@ func _on_johnny_get_animation_animation_finished() -> void:
 	VariableManager.johnny_activated = true
 	#VariableManager.save_variables()
 	set_up_johnny_npc()
-	spacebar_indicator.hide_icon()
 	
 	get_tree().paused = false
 	#VariableManager.pausing_disabled = true

@@ -12,6 +12,7 @@ func show_icon():
 	if not is_inside_tree():
 		return
 	var tween = get_tree().create_tween().set_parallel(true)
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	spacebar_icon.position.y = -3.0
 	tween.tween_property(spacebar_icon,"position:y", spacebar_position, tween_time)
 	tween.tween_property(spacebar_icon,"modulate:a", 1, tween_time)
@@ -22,6 +23,7 @@ func hide_icon():
 	if not is_inside_tree():
 		return
 	var tween = get_tree().create_tween().set_parallel(true)
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(spacebar_icon,"position:y", -3.0, tween_time)
 	tween.tween_property(spacebar_icon,"modulate:a", 0, tween_time)
 		

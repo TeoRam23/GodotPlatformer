@@ -55,7 +55,7 @@ func fill_up():
 		if j >= 20: break
 	
 	if johnny_count >= all_johnnies:
-		await get_tree().create_timer(0.333).timeout
+		await get_tree().create_timer(0.333, false).timeout
 		
 		#visible = false
 		collision_gate.disabled = true

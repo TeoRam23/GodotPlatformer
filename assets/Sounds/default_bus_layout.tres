@@ -1,4 +1,7 @@
-[gd_resource type="AudioBusLayout" format=3 uid="uid://dxfnye8rlfcsa"]
+[gd_resource type="AudioBusLayout" load_steps=2 format=3 uid="uid://dxfnye8rlfcsa"]
+
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_clvop"]
+resource_name = "PitchShift"
 
 [resource]
 bus/0/volume_db = 0.06726074
@@ -26,3 +29,11 @@ bus/4/mute = false
 bus/4/bypass_fx = false
 bus/4/volume_db = 0.0
 bus/4/send = &"SFX"
+bus/5/name = &"GateTicks"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"SFX"
+bus/5/effect/0/effect = SubResource("AudioEffectPitchShift_clvop")
+bus/5/effect/0/enabled = true

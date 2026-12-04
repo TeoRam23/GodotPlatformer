@@ -527,6 +527,7 @@ position = Vector2(-32, 24)
 shape = SubResource("RectangleShape2D_r78kj")
 
 [node name="SpacebarIndicator" parent="BuiltInObjects/JohnnyNpcArea" index="1" instance=ExtResource("9_wfdxw")]
+process_mode = 3
 position = Vector2(-32, -1)
 
 [node name="JohnnyNpcArea2" type="Area2D" parent="BuiltInObjects/JohnnyNpcArea" index="2"]
