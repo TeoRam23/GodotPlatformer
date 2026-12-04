@@ -1,4 +1,4 @@
-[gd_scene load_steps=84 format=3 uid="uid://dehufyyw8gn2y"]
+[gd_scene load_steps=94 format=3 uid="uid://dehufyyw8gn2y"]
 
 [ext_resource type="PackedScene" uid="uid://gvvlurri1oxg" path="res://scenes/world.tscn" id="1_ep6w1"]
 [ext_resource type="Texture2D" uid="uid://dq2pd6qmqnolc" path="res://assets/baksplodder/hub1.png" id="2_7ettt"]
@@ -19,7 +19,11 @@
 [ext_resource type="Texture2D" uid="uid://bro2sgpd7ra1r" path="res://assets/color_maps/jeffrey.png" id="11_kqnn8"]
 [ext_resource type="Texture2D" uid="uid://nnojjhrbugdp" path="res://assets/JeffreySprites.png" id="12_7iaxr"]
 [ext_resource type="Texture2D" uid="uid://bvpv6m8gb0yik" path="res://assets/BushySprites.png" id="16_2kaj2"]
+[ext_resource type="Script" uid="uid://bsuo4n7jepfjm" path="res://explo/scripts/speedrun_room.gd" id="17_2kaj2"]
 [ext_resource type="Script" uid="uid://o23qodplkvki" path="res://explo/scripts/bushy_get_area.gd" id="18_hfkr7"]
+[ext_resource type="Theme" uid="uid://cfuoqyle7q3jc" path="res://explo/menus/pause_theme2.tres" id="18_o2w7e"]
+[ext_resource type="Theme" uid="uid://orfmj4nnrmfj" path="res://explo/menus/label_theme.tres" id="19_fuqds"]
+[ext_resource type="Texture2D" uid="uid://bgr5nxmbb0wik" path="res://assets/JeffreyDeath.png" id="20_txxf4"]
 [ext_resource type="PackedScene" uid="uid://ba106fkgblj1p" path="res://explo/scenes/gate_speed.tscn" id="22_vxvuw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhvqk"]
@@ -453,6 +457,72 @@ size = Vector2(32, 48)
 atlas = ExtResource("12_7iaxr")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mk3al"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7j437"]
+bg_color = Color(0.780392, 0.0901961, 0.239216, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s2h40"]
+bg_color = Color(0.270222, 0.270222, 0.270222, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.780392, 0.0901961, 0.239216, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfnh7"]
+bg_color = Color(0.580392, 0.054902, 0.305882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.780392, 0.0901961, 0.239216, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j6q3f"]
+bg_color = Color(0.05882353, 0.05882353, 0.101960786, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.92156863, 0.7607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="Theme" id="Theme_vxvuw"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 16
+Button/styles/focus = SubResource("StyleBoxEmpty_mk3al")
+Button/styles/hover = SubResource("StyleBoxFlat_7j437")
+Button/styles/normal = SubResource("StyleBoxFlat_s2h40")
+Button/styles/pressed = SubResource("StyleBoxFlat_lfnh7")
+Panel/styles/panel = SubResource("StyleBoxFlat_j6q3f")
+
 [node name="‎ -1" instance=ExtResource("1_ep6w1")]
 title = "Hub"
 hub = true
@@ -790,6 +860,123 @@ yes_or_no = true
 text = "..."
 color = 0
 yes_or_no = true
+
+[node name="SpeedrunRoomParent" type="Node2D" parent="BuiltInObjects" index="2"]
+script = ExtResource("17_2kaj2")
+
+[node name="AnyPanel" type="Panel" parent="BuiltInObjects/SpeedrunRoomParent" index="0"]
+offset_left = -568.0
+offset_top = -106.0
+offset_right = -488.0
+offset_bottom = -49.0
+theme = ExtResource("18_o2w7e")
+
+[node name="AnyLabel" type="Label" parent="BuiltInObjects/SpeedrunRoomParent/AnyPanel" index="0"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.5
+offset_top = 8.0
+offset_right = 24.5
+offset_bottom = 18.0
+grow_horizontal = 2
+theme = ExtResource("19_fuqds")
+theme_override_font_sizes/font_size = 8
+text = "Any%"
+horizontal_alignment = 1
+
+[node name="AnyTimer" type="Label" parent="BuiltInObjects/SpeedrunRoomParent/AnyPanel" index="1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme = ExtResource("19_fuqds")
+text = "?:??:??.???"
+horizontal_alignment = 1
+
+[node name="AnyDeathContainer" type="HBoxContainer" parent="BuiltInObjects/SpeedrunRoomParent/AnyPanel" index="2"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 38.0
+offset_right = 78.0
+offset_bottom = 48.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="AnyDeathTexture" type="TextureRect" parent="BuiltInObjects/SpeedrunRoomParent/AnyPanel/AnyDeathContainer" index="0"]
+layout_mode = 2
+texture = ExtResource("20_txxf4")
+stretch_mode = 2
+
+[node name="AnyDeathLabel" type="Label" parent="BuiltInObjects/SpeedrunRoomParent/AnyPanel/AnyDeathContainer" index="1"]
+layout_mode = 2
+theme = ExtResource("19_fuqds")
+text = "x ???"
+
+[node name="AllLevelsPanel" type="Panel" parent="BuiltInObjects/SpeedrunRoomParent" index="1"]
+offset_left = -456.0
+offset_top = -106.0
+offset_right = -376.0
+offset_bottom = -49.0
+theme = SubResource("Theme_vxvuw")
+
+[node name="AllLevelsLabel" type="Label" parent="BuiltInObjects/SpeedrunRoomParent/AllLevelsPanel" index="0"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.5
+offset_top = 8.0
+offset_right = 24.5
+offset_bottom = 18.0
+grow_horizontal = 2
+theme = ExtResource("19_fuqds")
+theme_override_colors/font_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+theme_override_font_sizes/font_size = 8
+text = "All Levels%"
+horizontal_alignment = 1
+
+[node name="AllLevelsTimer" type="Label" parent="BuiltInObjects/SpeedrunRoomParent/AllLevelsPanel" index="1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme = ExtResource("19_fuqds")
+theme_override_colors/font_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+text = "?:??:??.???"
+horizontal_alignment = 1
+
+[node name="AllDeathContainer" type="HBoxContainer" parent="BuiltInObjects/SpeedrunRoomParent/AllLevelsPanel" index="2"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 38.0
+offset_right = 78.0
+offset_bottom = 48.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="AllDeathTexture" type="TextureRect" parent="BuiltInObjects/SpeedrunRoomParent/AllLevelsPanel/AllDeathContainer" index="0"]
+modulate = Color(0.57254905, 0.57254905, 0.57254905, 1)
+layout_mode = 2
+texture = ExtResource("20_txxf4")
+stretch_mode = 2
+
+[node name="AllDeathLabel" type="Label" parent="BuiltInObjects/SpeedrunRoomParent/AllLevelsPanel/AllDeathContainer" index="1"]
+layout_mode = 2
+theme = ExtResource("19_fuqds")
+theme_override_colors/font_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+text = "x ???"
 
 [node name="LevelEntrance" parent="." index="18" instance=ExtResource("3_k2vsl")]
 position = Vector2(0, 16)
