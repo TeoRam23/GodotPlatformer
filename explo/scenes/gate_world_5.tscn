@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://c3o7ukq3w6u7a"]
+[gd_scene load_steps=13 format=3 uid="uid://c3o7ukq3w6u7a"]
 
 [ext_resource type="Script" uid="uid://bhedly8xu3dao" path="res://explo/scripts/gate_world_5.gd" id="1_vbqnr"]
 [ext_resource type="Texture2D" uid="uid://duac0irqko16n" path="res://assets/MushroomGate.png" id="2_mwolf"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c8ww5ij3x8m3c" path="res://explo/scenes/audio_positional_2d.tscn" id="4_2ggf6"]
 [ext_resource type="AudioStream" uid="uid://xirbybb6lnmm" path="res://assets/Sounds/gate-tick-32.wav" id="5_2ggf6"]
 [ext_resource type="AudioStream" uid="uid://btcugtawxh7be" path="res://assets/Sounds/gate-ticks-all.wav" id="6_43vwa"]
+[ext_resource type="AudioStream" uid="uid://dj0tx7ipf6erk" path="res://assets/Sounds/gate-open-4.wav" id="7_jtufg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jrbpp"]
 size = Vector2(96, 32)
@@ -169,5 +170,9 @@ bus = &"GateTicks"
 [node name="AudioTicksAll" parent="." instance=ExtResource("4_2ggf6")]
 process_mode = 1
 stream = ExtResource("6_43vwa")
+
+[node name="AudioGateOpen" parent="." instance=ExtResource("4_2ggf6")]
+stream = ExtResource("7_jtufg")
+volume_db = 4.0
 
 [connection signal="body_entered" from="PlayerArea" to="." method="_on_player_area_body_entered"]

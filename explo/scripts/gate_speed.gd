@@ -12,6 +12,7 @@ extends StaticBody2D
 @onready var timer_long: Timer = $TimerLong
 
 @onready var audio_tick: AudioStreamPlayer2D = $AudioTick
+@onready var audio_gate_open: AudioStreamPlayer2D = $AudioGateOpen
 
 @export var always_closed = false
 @export var force_full = false
@@ -55,6 +56,7 @@ func open():
 	
 	
 	poof_particle.emitting = true
+	audio_gate_open.play()
 	
 	VariableManager.opened_speed_gate = true
 	VariableManager.save_variables()

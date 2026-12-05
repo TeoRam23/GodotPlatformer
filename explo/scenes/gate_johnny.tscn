@@ -1,8 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://drgpe22740ci0"]
+[gd_scene load_steps=13 format=3 uid="uid://drgpe22740ci0"]
 
 [ext_resource type="Script" uid="uid://ml0lgqtc5a2t" path="res://explo/scripts/gate_johnny.gd" id="1_anj2o"]
 [ext_resource type="Texture2D" uid="uid://2rovqbe86h46" path="res://assets/JohnnyGate.png" id="2_8qlk7"]
 [ext_resource type="AudioStream" uid="uid://cf4lggleufe4h" path="res://assets/Sounds/johnny-slide-1.wav" id="3_f3h2u"]
+[ext_resource type="PackedScene" uid="uid://c8ww5ij3x8m3c" path="res://explo/scenes/audio_positional_2d.tscn" id="3_pmxg1"]
+[ext_resource type="AudioStream" uid="uid://dj0tx7ipf6erk" path="res://assets/Sounds/gate-open-4.wav" id="5_pmxg1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8qlk7"]
 size = Vector2(32, 64)
@@ -93,7 +95,12 @@ color = Color(0.2627451, 0.48235294, 0.8509804, 1)
 wait_time = 0.066
 one_shot = true
 
-[node name="SlideBarAudio" type="AudioStreamPlayer" parent="."]
+[node name="SlideBarAudio" parent="." instance=ExtResource("3_pmxg1")]
 stream = ExtResource("3_f3h2u")
+volume_db = 3.0
+
+[node name="AudioGateOpen" parent="." instance=ExtResource("3_pmxg1")]
+stream = ExtResource("5_pmxg1")
+volume_db = 4.0
 
 [connection signal="body_entered" from="PlayerArea" to="." method="_on_player_area_body_entered"]

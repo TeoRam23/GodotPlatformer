@@ -6,7 +6,8 @@ extends StaticBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var poof_particle: CPUParticles2D = $PoofParticle
 @onready var timer: Timer = $Timer
-@onready var slide_bar_audio: AudioStreamPlayer = $SlideBarAudio
+@onready var slide_bar_audio: AudioStreamPlayer2D = $SlideBarAudio
+@onready var audio_gate_open: AudioStreamPlayer2D = $AudioGateOpen
 
 var all_johnnies = 20
 
@@ -63,6 +64,7 @@ func fill_up():
 		sprite_2d.visible = false
 		progress_bar.visible = false
 		poof_particle.emitting = true
+		audio_gate_open.play()
 		
 		VariableManager.opened_johnny_gate = true
 		

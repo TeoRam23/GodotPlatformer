@@ -12,6 +12,7 @@ extends StaticBody2D
 @onready var audio_tick: AudioStreamPlayer2D = $AudioTick
 var gate_ticks_bus = AudioServer.get_bus_index("GateTicks")
 @onready var audio_ticks_all: AudioStreamPlayer2D = $AudioTicksAll
+@onready var audio_gate_open: AudioStreamPlayer2D = $AudioGateOpen
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -72,6 +73,7 @@ func animate_opening():
 		sprite_2d.visible = false
 		lock_container.visible = false
 		poof_particle.emitting = true
+		audio_gate_open.play()
 		
 		VariableManager.opened_w5_gate = true
 		

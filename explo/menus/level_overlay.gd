@@ -2,12 +2,15 @@ extends CanvasLayer
 
 @onready var death_label = $MarginContainer/VBoxContainer/DeathContainer/DeathLabel
 @onready var johnny_label = $MarginContainer/VBoxContainer/OtherContainer/JohnnyContainer/JohnnyLabel
+@onready var coin_label: Label = $MarginContainer/VBoxContainer/OtherContainer/CoinContainer/CoinLabel
 
 @onready var all_time_label = $MarginContainer/VBoxContainer/AllTimeControl/AllTimeLabel
 @onready var time_label = $MarginContainer/VBoxContainer/TimeControl/TimeLabel
 
 @onready var death_container = $MarginContainer/VBoxContainer/DeathContainer
 @onready var other_container = $MarginContainer/VBoxContainer/OtherContainer
+@onready var johnny_container: HBoxContainer = $MarginContainer/VBoxContainer/OtherContainer/JohnnyContainer
+@onready var coin_container: HBoxContainer = $MarginContainer/VBoxContainer/OtherContainer/CoinContainer
 
 @onready var level_title_box = $LevelTitleBox
 @onready var level_title_label = $LevelTitleBox/LevelTitleLabel
@@ -34,8 +37,12 @@ func _ready():
 	
 	
 	update_deaths()
+	update_keys()
 	our_johnnies = VariableManager.johnnies
-	johnny_label.text = "x " + str(our_johnnies)
+	if our_johnnies <= 0:
+		johnny_container.visible = false
+	else:
+		johnny_label.text = "x " + str(our_johnnies)
 	
 	var curtime = VariableManager.current_title_time
 	if curtime != 0:
@@ -59,8 +66,16 @@ func update_deaths():
 	#print("Deaths:", VariableManager.deaths)
 	
 func update_johnny():
+	johnny_container.visible = true
 	our_johnnies += 1
 	johnny_label.text = "x " + str(our_johnnies)
+
+func update_keys():
+	if VariableManager.level_keys.size() <= 0:
+		coin_container.visible = false
+	else:
+		coin_label.text = "x " + str(VariableManager.level_keys.size())
+		#print(VariableManager.keys_collected)
 	
 
 func show_rest(toggle):

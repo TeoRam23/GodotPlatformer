@@ -233,6 +233,7 @@ Godot Engine Contributors
 [node name="SavesCanvas" type="CanvasLayer" parent="."]
 
 [node name="SavesControl" type="Control" parent="SavesCanvas"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0

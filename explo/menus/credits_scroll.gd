@@ -58,6 +58,7 @@ var credits_array = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	for item in credits_array:
 		set_up_section(item)
