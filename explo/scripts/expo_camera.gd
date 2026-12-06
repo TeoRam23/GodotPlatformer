@@ -9,7 +9,11 @@ var rng = RandomNumberGenerator.new()
 var shake_strength = 0.0
 var first_frame = true
 
+var center_pos := Vector2.ZERO
+
 func _ready():
+	center_pos = position
+	
 	if do_shake:
 		Events.pls_shake.connect(apply_shake)
 	Events.pls_camera_limit.connect(set_my_limit)
@@ -23,8 +27,13 @@ func _ready():
 	
 	Events.send_camera_node(self)
 
+
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
+	#position = center_pos
+	#global_position = global_position.round()
 	return
 	
 	offset.x = 0

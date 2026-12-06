@@ -43,8 +43,15 @@ func _input(event: InputEvent) -> void:
 
 func activate_johnny():
 	spacebar_indicator.hide_icon()
+	
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
+	
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(johnny_get_sprite, "position:y", 72.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await tween.finished
+	
 	johnny_get_animation.visible = true
 	johnny_get_animation.play("default")
 

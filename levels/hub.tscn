@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=3 uid="uid://dehufyyw8gn2y"]
+[gd_scene load_steps=97 format=3 uid="uid://dehufyyw8gn2y"]
 
 [ext_resource type="PackedScene" uid="uid://gvvlurri1oxg" path="res://scenes/world.tscn" id="1_ep6w1"]
 [ext_resource type="Texture2D" uid="uid://dq2pd6qmqnolc" path="res://assets/baksplodder/hub1.png" id="2_7ettt"]
@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dyeywc1l6wv7o" path="res://explo/scripts/johnny_get_area.gd" id="6_ihtse"]
 [ext_resource type="Texture2D" uid="uid://cm06navbe17dq" path="res://assets/johnnyAppearFull.png" id="7_7iaxr"]
 [ext_resource type="Texture2D" uid="uid://bikjp2hqaw643" path="res://assets/JohnnyDanceTiny.png" id="7_f0law"]
-[ext_resource type="Texture2D" uid="uid://cr062qmcyxjmr" path="res://assets/Johnny.png" id="8_fiilc"]
+[ext_resource type="Texture2D" uid="uid://c8vaav3em6jna" path="res://assets/SignJohnny.png" id="8_2kaj2"]
 [ext_resource type="Shader" uid="uid://ukj1hevbce3" path="res://scripts/player_shader2.gdshader" id="9_h36jq"]
 [ext_resource type="PackedScene" uid="uid://cbrkt4idiqbya" path="res://explo/menus/dialogue/dialogue_parent.tscn" id="9_kqnn8"]
 [ext_resource type="PackedScene" uid="uid://de2c3h8bj4fn4" path="res://explo/menus/SpacebarIndicator.tscn" id="9_wfdxw"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://nnojjhrbugdp" path="res://assets/JeffreySprites.png" id="12_7iaxr"]
 [ext_resource type="Texture2D" uid="uid://bvpv6m8gb0yik" path="res://assets/BushySprites.png" id="16_2kaj2"]
 [ext_resource type="Script" uid="uid://bsuo4n7jepfjm" path="res://explo/scripts/speedrun_room.gd" id="17_2kaj2"]
+[ext_resource type="Texture2D" uid="uid://36jw0uelc0b6" path="res://assets/SignBushy.png" id="17_o2w7e"]
 [ext_resource type="Script" uid="uid://o23qodplkvki" path="res://explo/scripts/bushy_get_area.gd" id="18_hfkr7"]
 [ext_resource type="Theme" uid="uid://cfuoqyle7q3jc" path="res://explo/menus/pause_theme2.tres" id="18_o2w7e"]
 [ext_resource type="Theme" uid="uid://orfmj4nnrmfj" path="res://explo/menus/label_theme.tres" id="19_fuqds"]
@@ -43,6 +44,13 @@ size = Vector2(272, 272)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r78kj"]
 size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2w7e"]
+size = Vector2(48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuqds"]
+atlas = ExtResource("7_7iaxr")
+region = Rect2(212, 71, 106, 71)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_11x7m"]
 atlas = ExtResource("7_7iaxr")
@@ -79,10 +87,6 @@ region = Rect2(318, 0, 106, 71)
 [sub_resource type="AtlasTexture" id="AtlasTexture_o2w7e"]
 atlas = ExtResource("7_7iaxr")
 region = Rect2(106, 71, 106, 71)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fuqds"]
-atlas = ExtResource("7_7iaxr")
-region = Rect2(212, 71, 106, 71)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_txxf4"]
 atlas = ExtResource("7_7iaxr")
@@ -183,6 +187,12 @@ region = Rect2(48, 0, 16, 16)
 [sub_resource type="SpriteFrames" id="SpriteFrames_11x7m"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuqds")
+}, {
+"duration": 40.0,
+"texture": SubResource("AtlasTexture_fuqds")
+}, {
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_11x7m")
 }, {
@@ -369,8 +379,8 @@ point_count = 2
 size = Vector2(32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7bcvo"]
-atlas = ExtResource("16_2kaj2")
-region = Rect2(0, 0, 16, 16)
+atlas = ExtResource("17_o2w7e")
+region = Rect2(0, 0, 48, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1n0lf"]
 atlas = ExtResource("16_2kaj2")
@@ -451,7 +461,11 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_748la"]
-size = Vector2(32, 48)
+size = Vector2(48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtjj4"]
+atlas = ExtResource("16_2kaj2")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_748la"]
 atlas = ExtResource("12_7iaxr")
@@ -598,7 +612,7 @@ shape = SubResource("RectangleShape2D_r78kj")
 
 [node name="SpacebarIndicator" parent="BuiltInObjects/JohnnyNpcArea" index="1" instance=ExtResource("9_wfdxw")]
 process_mode = 3
-position = Vector2(-32, -1)
+position = Vector2(-32, 6)
 
 [node name="JohnnyNpcArea2" type="Area2D" parent="BuiltInObjects/JohnnyNpcArea" index="2"]
 collision_layer = 0
@@ -606,8 +620,8 @@ collision_mask = 2
 
 [node name="JohnnyNpcCollision2" type="CollisionShape2D" parent="BuiltInObjects/JohnnyNpcArea/JohnnyNpcArea2" index="0"]
 z_index = -1
-position = Vector2(16, 24)
-shape = SubResource("RectangleShape2D_r78kj")
+position = Vector2(16, 32)
+shape = SubResource("RectangleShape2D_o2w7e")
 
 [node name="SpacebarIndicator2" parent="BuiltInObjects/JohnnyNpcArea/JohnnyNpcArea2" index="1" instance=ExtResource("9_wfdxw")]
 position = Vector2(16, 31)
@@ -620,8 +634,7 @@ sprite_frames = SubResource("SpriteFrames_11x7m")
 [node name="JohnnyGetSprite" type="Sprite2D" parent="BuiltInObjects/JohnnyNpcArea" index="4"]
 z_index = -1
 position = Vector2(-31.999979, 24)
-scale = Vector2(2.2500021, 3)
-texture = ExtResource("8_fiilc")
+texture = ExtResource("8_2kaj2")
 
 [node name="JohnnyGetDialogue" parent="BuiltInObjects/JohnnyNpcArea" index="5" instance=ExtResource("9_kqnn8")]
 layer = 4
@@ -750,15 +763,26 @@ collision_mask = 2
 script = ExtResource("18_hfkr7")
 
 [node name="BushyNpcCollision" type="CollisionShape2D" parent="BuiltInObjects/BushyNpcArea" index="0"]
+z_index = -1
 position = Vector2(32, -24)
 shape = SubResource("RectangleShape2D_wfdxw")
 
 [node name="SpacebarIndicator" parent="BuiltInObjects/BushyNpcArea" index="1" instance=ExtResource("9_wfdxw")]
-position = Vector2(32, -48)
+position = Vector2(32, -42)
 
-[node name="SignSprite" type="Sprite2D" parent="BuiltInObjects/BushyNpcArea" index="2"]
+[node name="SignSprite" type="Node2D" parent="BuiltInObjects/BushyNpcArea" index="2"]
 position = Vector2(32, -24)
 scale = Vector2(2, 3)
+
+[node name="SignSpriteFull" type="Sprite2D" parent="BuiltInObjects/BushyNpcArea/SignSprite" index="0"]
+z_index = -1
+scale = Vector2(0.5, 0.33333334)
+texture = ExtResource("17_o2w7e")
+
+[node name="SignSpriteHalf" type="Sprite2D" parent="BuiltInObjects/BushyNpcArea/SignSprite" index="1"]
+z_index = -1
+position = Vector2(0, -3)
+scale = Vector2(0.5, 0.33333334)
 texture = SubResource("AtlasTexture_7bcvo")
 
 [node name="BushyGetAnimation" type="AnimatedSprite2D" parent="BuiltInObjects/BushyNpcArea" index="3"]
@@ -774,7 +798,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="BushyNpcCollision2" type="CollisionShape2D" parent="BuiltInObjects/BushyNpcArea/BushyNpcArea2" index="0"]
-position = Vector2(16, 24)
+position = Vector2(16, 32)
 shape = SubResource("RectangleShape2D_748la")
 
 [node name="SpacebarIndicator" parent="BuiltInObjects/BushyNpcArea/BushyNpcArea2" index="1" instance=ExtResource("9_wfdxw")]
@@ -784,7 +808,7 @@ position = Vector2(16, 31)
 visible = false
 position = Vector2(80, -8)
 scale = Vector2(1, 0.99999994)
-texture = SubResource("AtlasTexture_7bcvo")
+texture = SubResource("AtlasTexture_jtjj4")
 
 [node name="JeffreyPlaySprite" type="Sprite2D" parent="BuiltInObjects/BushyNpcArea" index="6"]
 visible = false

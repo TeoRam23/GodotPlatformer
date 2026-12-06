@@ -1,7 +1,8 @@
 extends Area2D
 
 @onready var bushy_npc_collision: CollisionShape2D = $BushyNpcCollision
-@onready var sign_sprite: Sprite2D = $SignSprite
+@onready var sign_sprite: Node2D = $SignSprite
+@onready var sign_sprite_full: Sprite2D = $SignSprite/SignSpriteFull
 @onready var bushy_get_animation: AnimatedSprite2D = $BushyGetAnimation
 
 @onready var bushy_npc_area_2: Area2D = $BushyNpcArea2
@@ -57,8 +58,18 @@ func _input(event: InputEvent) -> void:
 
 func activate_bushy():
 	spacebar_indicator.hide_icon()
+	
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
+	
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(sign_sprite, "position:y", 24.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await get_tree().create_timer(0.3, true).timeout
+	sign_sprite_full.visible = false
+	await tween.finished
+	
+	
 	bushy_get_animation.visible = true
 	bushy_get_animation.play("default")
 	
