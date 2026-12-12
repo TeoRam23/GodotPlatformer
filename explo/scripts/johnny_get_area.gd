@@ -8,7 +8,8 @@ extends Area2D
 @onready var johnny_get_dialogue_full: CanvasLayer = $JohnnyGetDialogueFull
 
 @onready var johnny_play_sprite: Sprite2D = $JohnnyPlaySprite
-@onready var johnny_play_dialogue: CanvasLayer = $JohnnyPlayDialogue
+@onready var johnny_play_jeffrey_dialogue: CanvasLayer = $JohnnyPlayJeffreyDialogue
+@onready var johnny_play_bushy_dialogue: CanvasLayer = $JohnnyPlayBushyDialogue
 @onready var jeffrey_play_dialogue: CanvasLayer = $JeffreyPlayDialogue
 
 @onready var johnny_particle: CPUParticles2D = $JohnnyParticle
@@ -19,14 +20,22 @@ extends Area2D
 @onready var spacebar_indicator: Node2D = $SpacebarIndicator
 @onready var spacebar_indicator2: Node2D = $JohnnyNpcArea2/SpacebarIndicator2
 
+@export var force_unactivated := false
+
+var is_jeffrey := false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#Events.pls_dialogue_finished.connect(swap_johnny)
+	Events.pls_swap_character.connect(handle_swappage)
 	
-	VariableManager.johnny_activated = false
+	if force_unactivated:
+		VariableManager.johnny_activated = false
+		
 	print("any johnny? ",VariableManager.johnny_activated)
 	if VariableManager.johnny_activated == true:
 		set_up_johnny_npc()
+	handle_swappage()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -72,11 +81,14 @@ func _on_johnny_get_animation_animation_finished() -> void:
 	var do_swap = await Events.pls_dialogue_finished
 	if do_swap:
 		swap_johnny()
+	Events.johnny_activated()
 	
 
 func play_johnny():
-	if VariableManager.character_id != 1:
-		johnny_play_dialogue.start()
+	if VariableManager.character_id == 0:
+		johnny_play_jeffrey_dialogue.start()
+	elif VariableManager.character_id == 2:
+		johnny_play_bushy_dialogue.start()
 	else:
 		jeffrey_play_dialogue.start()
 	
@@ -97,17 +109,25 @@ func set_up_johnny_npc():
 func swap_johnny():
 	if VariableManager.character_id != 1:
 		Events.swap_character(1)
-		johnny_play_sprite.use_parent_material = true
-		jeffrey_particle.emitting = true
 	elif VariableManager.character_id == 1:
 		Events.swap_character(0)
-		johnny_play_sprite.use_parent_material = false
-		johnny_particle.emitting = true
 	
 	print("Wait we johns? ", VariableManager.johnny_activated)
 	
 	VariableManager.save_variables()
 
+
+func handle_swappage():
+	var new_id = VariableManager.character_id
+	
+	if (new_id == 0 or new_id == 2) and is_jeffrey:
+		is_jeffrey = false
+		johnny_play_sprite.use_parent_material = false
+		johnny_particle.emitting = true
+	elif new_id == 1:
+		is_jeffrey = true
+		johnny_play_sprite.use_parent_material = true
+		jeffrey_particle.emitting = true
 
 func _on_body_entered(body: Node2D) -> void:
 	if not VariableManager.johnny_activated:

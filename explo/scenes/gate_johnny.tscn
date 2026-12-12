@@ -13,7 +13,7 @@ size = Vector2(32, 64)
 size = Vector2(1, 64)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmuir"]
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0.05882353, 0.05882353, 0.101960786, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmxg1"]
 bg_color = Color(0.56078434, 0.38431373, 0.7058824, 1)
