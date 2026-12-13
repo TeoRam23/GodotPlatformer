@@ -989,6 +989,7 @@ position = Vector2(480, -96)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("18_hfkr7")
+force_all_johnnies = true
 
 [node name="BushyNpcCollision" type="CollisionShape2D" parent="BuiltInObjects/BushyNpcArea" index="0"]
 z_index = -1

@@ -629,7 +629,6 @@ emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_l1e4h")
 lifetime = 0.5
-one_shot = true
 randomness = 0.47
 lifetime_randomness = 0.5
 spread = 8.28
@@ -638,6 +637,10 @@ initial_velocity_max = 50.0
 scale_amount_min = 0.1
 scale_amount_max = 0.2
 color_ramp = SubResource("Gradient_f7o03")
+
+[node name="LaunchParticleTimer" type="Timer" parent="LaunchParticle"]
+wait_time = 0.5
+one_shot = true
 
 [node name="DeadParticle" type="CPUParticles2D" parent="."]
 visible = false
@@ -806,4 +809,5 @@ bus = &"Death"
 [connection signal="area_entered" from="HazardDetector" to="." method="_on_hazard_detector_area_entered"]
 [connection signal="body_entered" from="HazardDetector" to="." method="_on_hazard_detector_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="LaunchParticle/LaunchParticleTimer" to="." method="_on_launch_particle_timeout"]
 [connection signal="timeout" from="start_delay" to="." method="_on_start_delay_timeout"]

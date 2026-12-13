@@ -208,7 +208,7 @@ terrain_set_0/terrain_0/color = Color(0.686275, 0.141176, 0.054902, 1)
 sources/0 = SubResource("TileSetAtlasSource_cprfm")
 sources/1 = SubResource("TileSetAtlasSource_ilg1l")
 
-[node name="ExLavaTiles" type="TileMap" groups=["truly_kill"]]
+[node name="ExLavaTiles" type="TileMap"]
 z_index = -3
 tile_set = SubResource("TileSet_3q4il")
 format = 2

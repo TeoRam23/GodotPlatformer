@@ -50,6 +50,7 @@ var prevelocity = Vector2(0.0, 0.0)
 @onready var camera = $SpriteHolder/ExpoCamera
 
 @onready var launch_particle = $LaunchParticle
+@onready var launch_particle_timer: Timer = $LaunchParticle/LaunchParticleTimer
 @onready var dead_particle = $DeadParticle2
 @onready var ground_poof_particle = $GroundPoofParticle2
 
@@ -146,9 +147,11 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
+	# Poof partikler når player lander på bakken
 	if is_on_floor() and !was_on_floor and !first_frame:
 		#print("WUÆÆÆÆÆÆÆ")
 		ground_poof_particle.emitting = true
+		launch_particle.emitting = false
 		
 		
 #	print("2, ",velocity, " og ", prevelocity)
@@ -746,6 +749,7 @@ func launch_me(angle, power):
 	
 	#launch_particle.restart()
 	launch_particle.emitting = true
+	launch_particle_timer.start()
 	
 	#print(prevelocity)
 	#if prevelocity.y < power * 1:
@@ -754,6 +758,9 @@ func launch_me(angle, power):
 	just_launched = true
 	
 	#print("I hast launched 3 ", process_priority)
+
+func _on_launch_particle_timeout():
+	launch_particle.emitting = false
 
 #func wrap_me(srd, slu, wr_horz, wr_vert): ÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆÆ
 	#if srd or slu:

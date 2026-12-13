@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://lwlnf3vivmjo"]
 
-[ext_resource type="Script" path="res://explo/scripts/world-3/ex_rising_lava.gd" id="1_eslqs"]
+[ext_resource type="Script" uid="uid://ctlrijpaevnre" path="res://explo/scripts/world-3/ex_rising_lava.gd" id="1_eslqs"]
 [ext_resource type="PackedScene" uid="uid://dhij8xxowfx58" path="res://explo/scenes/world-3/ex_lava_tiles.tscn" id="2_7hxm2"]
 
 [node name="ExRisingLava" type="Node2D"]
