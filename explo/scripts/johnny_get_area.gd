@@ -32,7 +32,7 @@ func _ready() -> void:
 	if force_unactivated:
 		VariableManager.johnny_activated = false
 		
-	print("any johnny? ",VariableManager.johnny_activated)
+	#print("any johnny? ",VariableManager.johnny_activated)
 	if VariableManager.johnny_activated == true:
 		set_up_johnny_npc()
 	handle_swappage()

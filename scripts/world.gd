@@ -55,6 +55,12 @@ func _ready():
 	VariableManager.update_level_to(this_level)
 	
 	
+	# Spiller musikk
+	var world_number = int(name.split()[0])
+	if world_number == 1 or world_number == 0:
+		MusicPlayer.play_world_one_music()
+
+	
 	
 #func _process(delta):
 	#if first_frame:

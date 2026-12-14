@@ -57,7 +57,7 @@ func _on_kill_timer_timeout():
 	if our_player is CharacterBody2D:
 		our_player.enable_player()
 		reset_me()
-		Events.kill_player(true)
+		Events.kill_player(false)
 
 
 func _on_audio_timer_timeout() -> void:

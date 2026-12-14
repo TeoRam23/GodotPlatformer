@@ -14,7 +14,6 @@ func _process(delta: float) -> void:
 	pass
 
 func set_filter(save_not_get):
-	print("color changing ", save_not_get)
 	if Settings.true_colors:
 		color_rect.visible = true
 		color_rect.set_instance_shader_parameter("active", true)

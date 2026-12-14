@@ -26,6 +26,7 @@ Events="*res://scripts/Events.gd"
 VariableManager="*res://explo/scripts/_variable_manager.gd"
 Settings="*res://explo/scripts/_settings.gd"
 SfxDeconflicter="*res://explo/scripts/_sfx-deconflicter.gd"
+MusicPlayer="*res://explo/scenes/MusicPlayer.tscn"
 
 [display]
 
