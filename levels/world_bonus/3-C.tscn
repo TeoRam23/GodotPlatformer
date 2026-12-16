@@ -30,6 +30,7 @@ size = Vector2(128, 256)
 [node name="3-C" instance=ExtResource("1_oslar")]
 title = "Ye Old Mycelium Climb"
 next_level = ExtResource("2_k3g8d")
+bonus = true
 
 [node name="REFFERECNE" parent="." index="1"]
 position = Vector2(320, -1353)

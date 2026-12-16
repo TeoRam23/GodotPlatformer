@@ -170,6 +170,7 @@ bus = &"GateTicks"
 [node name="AudioTicksAll" parent="." instance=ExtResource("4_2ggf6")]
 process_mode = 1
 stream = ExtResource("6_43vwa")
+volume_db = 3.5
 
 [node name="AudioGateOpen" parent="." instance=ExtResource("4_2ggf6")]
 stream = ExtResource("7_jtufg")

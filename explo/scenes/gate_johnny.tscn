@@ -97,7 +97,7 @@ one_shot = true
 
 [node name="SlideBarAudio" parent="." instance=ExtResource("3_pmxg1")]
 stream = ExtResource("3_f3h2u")
-volume_db = 3.0
+volume_db = 6.0
 
 [node name="AudioGateOpen" parent="." instance=ExtResource("3_pmxg1")]
 stream = ExtResource("5_pmxg1")

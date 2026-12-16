@@ -36,6 +36,7 @@ var copying_file = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Events.pls_save_settings_yall.connect(settings_closed)
+	MusicPlayer.play_hub_music()
 	setup_times_and_deaths()
 	
 	saves_control.visible = false

@@ -28,6 +28,7 @@ size = Vector2(344, 320)
 [node name="3-A" instance=ExtResource("1_sxbcg")]
 title = "Hot, Airy Spores"
 next_level = ExtResource("2_ytu1i")
+bonus = true
 
 [node name="REFFERECNE" parent="." index="1"]
 position = Vector2(1863.5, 20)

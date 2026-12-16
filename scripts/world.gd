@@ -5,6 +5,7 @@ extends Node2D
 @export var unlock_level_path: String
 @export var show_mouse = false
 @export var hub = false
+@export var bonus = false
 
 @onready var level_completed = $CanvasLayer/LevelCompleted
 @onready var black_screen = $CanvasLayer/BlackScreen
@@ -54,11 +55,15 @@ func _ready():
 	var this_level = {"id": get_tree().current_scene.name, "title": title, "completed": false, "best_time": -1.0, "johnny_collected": false}
 	VariableManager.update_level_to(this_level)
 	
+	# hvis vi er i vanlig bane spiller vi musikk bassert på verdenen
+	# hvis ikke spiller vi spesifikk musikk for hubben
+	if hub:
+		MusicPlayer.play_hub_music()
+	elif bonus:
+		MusicPlayer.play_bonus_music()
+	else:
+		MusicPlayer.play_world_music(name)
 	
-	# Spiller musikk
-	var world_number = int(name.split()[0])
-	if world_number == 1 or world_number == 0:
-		MusicPlayer.play_world_one_music()
 
 	
 	
@@ -73,10 +78,6 @@ func _ready():
 	
 func show_level_completed():
 	level_completed.show() #gjør level_complete synlig
-	get_tree().paused = true #setter alt i world på pause
-	if not next_level is PackedScene:
-		return
-	get_tree().paused = false
 	#get_tree().paused = true
 	await get_tree().create_timer(1).timeout
 	#waiting = true
@@ -113,7 +114,12 @@ func show_level_completed():
 		
 	VariableManager.save_variables()
 	
-	get_tree().change_scene_to_packed(next_level)
+	# hvis next_level ikke er satt, drar vi tilbake til hub, så kan man fortsette å spille
+	if not next_level is PackedScene:
+		# bruker change_scene_to_file siden jeg allerede gjør dette i pause menu. Finnes kanskje en bedre måte å gjøre dette
+		get_tree().change_scene_to_file("res://levels/hub.tscn")
+	else:
+		get_tree().change_scene_to_packed(next_level)
 	#LevelTransition.fade_from_black()
 
 func un_pause():

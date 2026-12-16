@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://m8ilh1piue7n"]
+[gd_scene load_steps=11 format=3 uid="uid://m8ilh1piue7n"]
 
 [ext_resource type="PackedScene" uid="uid://gvvlurri1oxg" path="res://scenes/world.tscn" id="1_7fv3u"]
 [ext_resource type="Texture2D" uid="uid://botpy732fsp2a" path="res://assets/baksplodder/verd bonus/3-B.png" id="2_pkdg0"]
+[ext_resource type="PackedScene" uid="uid://dehufyyw8gn2y" path="res://levels/hub.tscn" id="2_tki73"]
 [ext_resource type="PackedScene" uid="uid://dhij8xxowfx58" path="res://explo/scenes/world-3/ex_lava_tiles.tscn" id="3_tki73"]
 [ext_resource type="PackedScene" uid="uid://4r6ad8ool77e" path="res://explo/scenes/world-extra/gloop_tilemap.tscn" id="4_dseqw"]
 [ext_resource type="PackedScene" uid="uid://dytxi58p4i3pe" path="res://tilemaps/ex_mushroom_overlay.tscn" id="5_0bdpj"]
@@ -14,6 +15,8 @@ size = Vector2(3375, 360)
 
 [node name="3-B" instance=ExtResource("1_7fv3u")]
 title = "The Toxic Bushes are Infected!"
+next_level = ExtResource("2_tki73")
+bonus = true
 
 [node name="REFFERECNE" parent="." index="1"]
 modulate = Color(4.6165767, 4.6165767, 4.6165767, 1)

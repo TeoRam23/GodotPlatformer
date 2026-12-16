@@ -88,6 +88,7 @@ one_shot = true
 
 [node name="AudioTick" parent="." instance=ExtResource("4_bgmha")]
 stream = ExtResource("5_djw6y")
+volume_db = 3.5
 
 [node name="AudioGateOpen" parent="." instance=ExtResource("4_bgmha")]
 stream = ExtResource("6_djw6y")
