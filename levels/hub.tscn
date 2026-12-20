@@ -1,4 +1,4 @@
-[gd_scene load_steps=127 format=3 uid="uid://dehufyyw8gn2y"]
+[gd_scene load_steps=132 format=3 uid="uid://dehufyyw8gn2y"]
 
 [ext_resource type="PackedScene" uid="uid://gvvlurri1oxg" path="res://scenes/world.tscn" id="1_ep6w1"]
 [ext_resource type="Texture2D" uid="uid://dq2pd6qmqnolc" path="res://assets/baksplodder/hub1.png" id="2_7ettt"]
@@ -18,12 +18,17 @@
 [ext_resource type="Texture2D" uid="uid://byyq17ef26l14" path="res://assets/color_maps/johnny.png" id="10_oesey"]
 [ext_resource type="Texture2D" uid="uid://bro2sgpd7ra1r" path="res://assets/color_maps/jeffrey.png" id="11_kqnn8"]
 [ext_resource type="Texture2D" uid="uid://nnojjhrbugdp" path="res://assets/JeffreySprites.png" id="12_7iaxr"]
+[ext_resource type="AudioStream" uid="uid://l8xlcorpolfu" path="res://assets/Sounds/johnny-peek-5.wav" id="15_rurhg"]
+[ext_resource type="AudioStream" uid="uid://bvg0grjbrq3p" path="res://assets/Sounds/pop-1.wav" id="15_wy22k"]
 [ext_resource type="Texture2D" uid="uid://bvpv6m8gb0yik" path="res://assets/BushySprites.png" id="16_2kaj2"]
+[ext_resource type="AudioStream" uid="uid://slafeslvo7ft" path="res://assets/Sounds/johnny-leep-2.wav" id="16_rurhg"]
 [ext_resource type="Script" uid="uid://bsuo4n7jepfjm" path="res://explo/scripts/speedrun_room.gd" id="17_2kaj2"]
 [ext_resource type="Texture2D" uid="uid://c065wagvhlcjq" path="res://assets/bushyAppearFull.png" id="17_fuqds"]
+[ext_resource type="AudioStream" uid="uid://7q2mg0gtfamh" path="res://assets/Sounds/johnny-retreat-2.wav" id="17_mmriq"]
 [ext_resource type="Texture2D" uid="uid://36jw0uelc0b6" path="res://assets/SignBushy.png" id="17_o2w7e"]
 [ext_resource type="Script" uid="uid://o23qodplkvki" path="res://explo/scripts/bushy_get_area.gd" id="18_hfkr7"]
 [ext_resource type="Theme" uid="uid://cfuoqyle7q3jc" path="res://explo/menus/pause_theme2.tres" id="18_o2w7e"]
+[ext_resource type="AudioStream" uid="uid://cdjr5u1f3sjra" path="res://assets/Sounds/johnny-land-2.wav" id="19_egd0b"]
 [ext_resource type="Theme" uid="uid://orfmj4nnrmfj" path="res://explo/menus/label_theme.tres" id="19_fuqds"]
 [ext_resource type="Texture2D" uid="uid://bgr5nxmbb0wik" path="res://assets/JeffreyDeath.png" id="20_txxf4"]
 [ext_resource type="PackedScene" uid="uid://ba106fkgblj1p" path="res://explo/scenes/gate_speed.tscn" id="22_vxvuw"]
@@ -825,6 +830,7 @@ position = Vector2(544, 0)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("6_ihtse")
+force_unactivated = true
 
 [node name="JohnnyNpcCollision" type="CollisionShape2D" parent="BuiltInObjects/JohnnyNpcArea" index="0"]
 z_index = -1
@@ -983,12 +989,33 @@ scale_amount_max = 0.7
 scale_amount_curve = SubResource("Curve_3uarx")
 color = Color(0.92941177, 0.11764706, 0.14117648, 1)
 
+[node name="AudioClap" type="AudioStreamPlayer" parent="BuiltInObjects/JohnnyNpcArea" index="13"]
+stream = ExtResource("15_wy22k")
+volume_db = -9.171
+
+[node name="AudioPeek" type="AudioStreamPlayer" parent="BuiltInObjects/JohnnyNpcArea" index="14"]
+stream = ExtResource("15_rurhg")
+volume_db = -6.933
+
+[node name="AudioRetreat" type="AudioStreamPlayer" parent="BuiltInObjects/JohnnyNpcArea" index="15"]
+stream = ExtResource("17_mmriq")
+volume_db = -2.683
+
+[node name="AudioLeep" type="AudioStreamPlayer" parent="BuiltInObjects/JohnnyNpcArea" index="16"]
+stream = ExtResource("16_rurhg")
+volume_db = -6.933
+
+[node name="AudioLand" type="AudioStreamPlayer" parent="BuiltInObjects/JohnnyNpcArea" index="17"]
+stream = ExtResource("19_egd0b")
+volume_db = -2.46
+
 [node name="BushyNpcArea" type="Area2D" parent="BuiltInObjects" index="1"]
 process_mode = 3
 position = Vector2(480, -96)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("18_hfkr7")
+force_unactivated = true
 force_all_johnnies = true
 
 [node name="BushyNpcCollision" type="CollisionShape2D" parent="BuiltInObjects/BushyNpcArea" index="0"]
@@ -1265,7 +1292,6 @@ force_full = true
 
 [node name="GateJohnny" parent="ObjectHolder" index="1" instance=ExtResource("5_2myma")]
 position = Vector2(288, -16)
-always_closed = true
 force_full = true
 
 [node name="GateSpeed" parent="ObjectHolder" index="2" instance=ExtResource("22_vxvuw")]
@@ -1281,6 +1307,7 @@ layer_0/tile_data = PackedInt32Array(2621431, 262144, 3, 2621432, 589824, 4, 262
 [connection signal="body_entered" from="BuiltInObjects/JohnnyNpcArea/JohnnyNpcArea2" to="BuiltInObjects/JohnnyNpcArea" method="_on_body_entered_2"]
 [connection signal="body_exited" from="BuiltInObjects/JohnnyNpcArea/JohnnyNpcArea2" to="BuiltInObjects/JohnnyNpcArea" method="_on_body_exited_2"]
 [connection signal="animation_finished" from="BuiltInObjects/JohnnyNpcArea/JohnnyGetAnimation" to="BuiltInObjects/JohnnyNpcArea" method="_on_johnny_get_animation_animation_finished"]
+[connection signal="frame_changed" from="BuiltInObjects/JohnnyNpcArea/JohnnyGetAnimation" to="BuiltInObjects/JohnnyNpcArea" method="_on_johnny_get_animation_frame_changed"]
 [connection signal="body_entered" from="BuiltInObjects/BushyNpcArea" to="BuiltInObjects/BushyNpcArea" method="_on_body_entered"]
 [connection signal="body_exited" from="BuiltInObjects/BushyNpcArea" to="BuiltInObjects/BushyNpcArea" method="_on_body_exited"]
 [connection signal="animation_finished" from="BuiltInObjects/BushyNpcArea/BushyGetAnimation" to="BuiltInObjects/BushyNpcArea" method="_on_bushy_get_animation_finished"]

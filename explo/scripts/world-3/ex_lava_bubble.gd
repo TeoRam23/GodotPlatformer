@@ -158,6 +158,7 @@ func reset_bubble():
 	#collision_shape_2d.disabled = true
 
 
+
 func launch_bubble():
 	audio_appear.global_position = global_position
 	SfxDeconflicter.play(audio_appear)
@@ -177,6 +178,8 @@ func launch_bubble():
 		timer_started = true
 	
 
+	
+
 
 func _on_lava_detector_body_entered(body):
 	#print("I do see you ", lava_can_kill)
@@ -185,8 +188,9 @@ func _on_lava_detector_body_entered(body):
 
 
 func _on_lava_detector_body_exited(body):
-	#print("I live!")
-	lava_can_kill = true
+	if activated:
+		#print("I live! ", self)
+		lava_can_kill = true
 
 
 func update_face():

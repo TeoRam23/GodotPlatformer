@@ -76,9 +76,11 @@ func should_play(player: Node, suppress_sfx_msec: int = DEFAULT_SUPPRESS_SFX_MSE
 	if check_with_cam:
 		if player is AudioStreamPlayer2D \
 				and current_camera_node is Camera2D \
-				and player.global_position.distance_to(current_camera_node.global_position) > distance_from_camera:
+				# sjekker om lyden er nært nok midten av skjermen til å kunne spilles
+				and (player.get_global_transform_with_canvas().get_origin()-Vector2(320, 180)).distance_to(Vector2.ZERO) > distance_from_camera:
 			result = false
 			return result
+
 
 	if last_played_msec + suppress_sfx_msec >= Time.get_ticks_msec():
 		# suppress sound effect; sound was played too recently

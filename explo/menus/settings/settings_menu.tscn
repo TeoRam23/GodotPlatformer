@@ -290,6 +290,7 @@ focus_mode = 0
 text = "denne settingen"
 
 [node name="ScrollVideo" type="ScrollContainer" parent="."]
+visible = false
 custom_minimum_size = Vector2(416, 140)
 offset_left = 112.0
 offset_top = 56.0
@@ -501,7 +502,6 @@ volume_db = -8.032
 bus = &"Pellet"
 
 [node name="ScrollGameplay" type="ScrollContainer" parent="."]
-visible = false
 custom_minimum_size = Vector2(416, 140)
 offset_left = 112.0
 offset_top = 56.0
@@ -571,6 +571,25 @@ text = "Remember cursor position"
 script = ExtResource("3_lsjbt")
 
 [node name="ButtonAudioParent" parent="ScrollGameplay/BoxGameplay/BoxMouseSettings" instance=ExtResource("10_o435n")]
+
+[node name="LabelTouchControls" type="Label" parent="ScrollGameplay/BoxGameplay"]
+layout_mode = 2
+theme = SubResource("Theme_rdlvj")
+text = " Touch Controls"
+
+[node name="BoxTouchControls" type="VBoxContainer" parent="ScrollGameplay/BoxGameplay"]
+custom_minimum_size = Vector2(379.22, 0)
+layout_mode = 2
+theme_override_constants/separation = -5
+
+[node name="touch_mode" type="CheckButton" parent="ScrollGameplay/BoxGameplay/BoxTouchControls"]
+layout_mode = 2
+focus_mode = 0
+theme = SubResource("Theme_rdlvj")
+text = "Use Touch Controls"
+script = ExtResource("3_lsjbt")
+
+[node name="ButtonAudioParent" parent="ScrollGameplay/BoxGameplay/BoxTouchControls" instance=ExtResource("10_o435n")]
 
 [node name="ScrollControls" type="ScrollContainer" parent="."]
 visible = false
@@ -870,6 +889,7 @@ text = "Challenges "
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_death_counter" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxMouseSettings/locked_cursor" to="ScrollGameplay/BoxGameplay/BoxMouseSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxMouseSettings/remember_cursor_position" to="ScrollGameplay/BoxGameplay/BoxMouseSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxTouchControls/touch_mode" to="ScrollGameplay/BoxGameplay/BoxTouchControls/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollControls/BoxControls/BoxControlChallenges/no_walking" to="ScrollControls/BoxControls/BoxControlChallenges/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollControls/BoxControls/BoxControlChallenges/constant_throwing" to="ScrollControls/BoxControls/BoxControlChallenges/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollControls/BoxControls/BoxWorldChallenges/zero_gravity" to="ScrollControls/BoxControls/BoxWorldChallenges/ButtonAudioParent" method="_on_pressed"]

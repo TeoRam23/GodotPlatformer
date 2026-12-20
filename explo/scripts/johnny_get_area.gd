@@ -23,6 +23,12 @@ extends Area2D
 @export var force_unactivated := false
 
 var is_jeffrey := false
+@onready var audio_clap: AudioStreamPlayer = $AudioClap
+@onready var audio_peek: AudioStreamPlayer = $AudioPeek
+@onready var audio_retreat: AudioStreamPlayer = $AudioRetreat
+@onready var audio_leep: AudioStreamPlayer = $AudioLeep
+@onready var audio_land: AudioStreamPlayer = $AudioLand
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -52,6 +58,7 @@ func _input(event: InputEvent) -> void:
 
 func activate_johnny():
 	spacebar_indicator.hide_icon()
+	MusicPlayer.fade_out_music()
 	
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
@@ -70,6 +77,7 @@ func _on_johnny_get_animation_animation_finished() -> void:
 	VariableManager.johnny_activated = true
 	#VariableManager.save_variables()
 	set_up_johnny_npc()
+	MusicPlayer.play_johnny_music()
 	
 	get_tree().paused = false
 	#VariableManager.pausing_disabled = true
@@ -81,6 +89,8 @@ func _on_johnny_get_animation_animation_finished() -> void:
 	var do_swap = await Events.pls_dialogue_finished
 	if do_swap:
 		swap_johnny()
+	MusicPlayer.play_hub_music()
+	
 	Events.johnny_activated()
 	
 
@@ -146,3 +156,20 @@ func _on_body_entered_2(body: Node2D) -> void:
 func _on_body_exited_2(body: Node2D) -> void:
 	if VariableManager.johnny_activated:
 		spacebar_indicator2.hide_icon()
+
+
+func _on_johnny_get_animation_frame_changed() -> void:
+	if johnny_get_animation.frame == 4:
+		#audio_clap.play()
+		var tim = get_tree().create_timer(0.24, true)
+		await tim.timeout
+		audio_peek.play()
+	elif johnny_get_animation.frame == 9:
+		audio_retreat.play()
+	elif johnny_get_animation.frame == 11:
+		var tim = get_tree().create_timer(0.5, true)
+		await tim.timeout
+		audio_leep.play()
+	elif johnny_get_animation.frame == 28:
+		audio_land.play()
+	

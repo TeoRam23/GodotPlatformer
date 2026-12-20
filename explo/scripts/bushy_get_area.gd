@@ -70,6 +70,7 @@ func _input(event: InputEvent) -> void:
 
 func activate_bushy():
 	spacebar_indicator.hide_icon()
+	MusicPlayer.fade_out_music()
 	
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
@@ -80,7 +81,6 @@ func activate_bushy():
 	await get_tree().create_timer(0.3, true).timeout
 	sign_sprite_full.visible = false
 	await tween.finished
-	
 	
 	bushy_get_animation.visible = true
 	bushy_get_animation.play("default")
@@ -108,6 +108,7 @@ func _on_bushy_get_animation_finished() -> void:
 	VariableManager.bushy_activated = true
 	VariableManager.save_variables()
 	set_up_bushy_npc()
+	MusicPlayer.play_johnny_music()
 	
 	get_tree().paused = false
 	
@@ -116,12 +117,14 @@ func _on_bushy_get_animation_finished() -> void:
 	var do_swap = await Events.pls_dialogue_finished
 	if do_swap:
 		swap_bushy()
+	MusicPlayer.play_hub_music()
 
 
 func set_up_bushy_npc():
 	sign_sprite.visible = false
 	bushy_get_animation.visible = false
 	bushy_play_sprite.visible = true
+	bushy_npc_collision_2.disabled = false
 
 
 func play_bushy():
