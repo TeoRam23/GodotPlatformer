@@ -10,6 +10,8 @@ var title = "default"
 @onready var back_to_hub_butt = $PauseControl/VBoxContainer/BackToHub
 @onready var main_menu_butt = $PauseControl/VBoxContainer/MainMenu
 
+@onready var back_label: Label = $PauseControl/BackLabel
+
 const jeffrey_theme = preload("uid://cfuoqyle7q3jc")
 const johnny_theme = preload("uid://cci7qdm1rnxr4")
 const bushy_theme = preload("uid://bxwroaq4acvgr")
@@ -22,6 +24,9 @@ func _ready():
 	number_label.text = "Level " + get_tree().current_scene.name
 	Events.pls_share_title.connect(update_title)
 	Events.pls_swap_character.connect(johnnify)
+	
+	if Settings.touch_mode:
+		back_label.visible = false
 	
 	johnnify()
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b4v32h58y4ln7"]
+[gd_scene load_steps=16 format=3 uid="uid://b4v32h58y4ln7"]
 
 [ext_resource type="Script" uid="uid://dybfaacu0tgum" path="res://explo/menus/start_screen.gd" id="1_ftw5e"]
 [ext_resource type="PackedScene" uid="uid://urp3w6vehxpx" path="res://explo/menus/TrueColorFilter.tscn" id="2_42bs3"]
@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://b35apscsff3h1" path="res://assets/SavefileNormal.png" id="8_tlqkm"]
 [ext_resource type="Texture2D" uid="uid://bnqgvqkadpjdu" path="res://assets/SavefileHover.png" id="9_6ip36"]
 [ext_resource type="Texture2D" uid="uid://d3ukc2a62t2nj" path="res://assets/SavefileArrow.png" id="10_6ip36"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6m07"]
+size = Vector2(144, 48)
 
 [sub_resource type="Theme" id="Theme_42bs3"]
 
@@ -87,6 +90,30 @@ text = "Quit
 "
 
 [node name="ButtonAudioParent" parent="MainCanvas/Control/VBoxContainer/ButtonQuit" instance=ExtResource("4_33e1m")]
+
+[node name="BackTouchLabel" type="Label" parent="MainCanvas"]
+visible = false
+offset_left = 20.0
+offset_top = 331.0
+offset_right = 134.0
+offset_bottom = 351.0
+theme = ExtResource("4_qbg5i")
+theme_override_font_sizes/font_size = 16
+text = "Back"
+
+[node name="BackLabel" type="Label" parent="MainCanvas"]
+offset_left = 20.0
+offset_top = 339.0
+offset_right = 99.0
+offset_bottom = 349.0
+theme = ExtResource("4_qbg5i")
+theme_override_font_sizes/font_size = 8
+text = "Back: Esc"
+
+[node name="TouchCancelButton" type="TouchScreenButton" parent="MainCanvas"]
+position = Vector2(72, 336)
+shape = SubResource("RectangleShape2D_p6m07")
+action = "cancel"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("4_lffss")]
 visible = false

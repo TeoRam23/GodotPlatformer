@@ -22,6 +22,9 @@ extends HBoxContainer
 @onready var icon_perfection: TextureRect = $"../IconBonusContainer/IconPerfection"
 @onready var icon_zero_gravity: TextureRect = $"../IconBonusContainer/IconZeroGravity"
 
+@onready var back_touch_label: Label = $"../BackTouchLabel"
+@onready var back_label: Label = $"../BackLabel"
+
 var world_is_enabled = false
 
 @export var world_number = 1
@@ -29,6 +32,10 @@ var world_is_enabled = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if Settings.touch_mode:
+		back_label.visible = false
+		back_touch_label.visible = true
+	
 	var buttons = grid_container.get_children()
 	buttons.append_array(extra_container.get_children())
 	#print(buttons)

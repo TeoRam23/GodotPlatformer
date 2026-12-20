@@ -1,11 +1,16 @@
 extends Node2D
 
-@onready var spacebar_icon: Sprite2D = $SpacebarIcon
+@onready var spacebar_icon: Node2D = $SpacebarIcon
+@onready var spacebar_sprite: Sprite2D = $SpacebarIcon/SpacebarSprite
+@onready var touch_sprite: Sprite2D = $SpacebarIcon/TouchSprite
 var spacebar_position := 0.0
 var tween_time := 0.3
 
 func _ready() -> void:
 	spacebar_position = spacebar_icon.position.y
+	if Settings.touch_mode:
+		spacebar_sprite.visible = false
+		touch_sprite.visible = true
 	
 
 func show_icon():

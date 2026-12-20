@@ -25,6 +25,10 @@ extends Node2D
 @onready var time_label_3: Label = $SavesCanvas/SavesControl/SavefileBox/Savefile3/TimeLabel3
 @onready var deaths_label_3: Label = $SavesCanvas/SavesControl/SavefileBox/Savefile3/DeathsLabel3
 
+@onready var back_touch_label: Label = $MainCanvas/BackTouchLabel
+@onready var back_label: Label = $MainCanvas/BackLabel
+@onready var touch_cancel_button: TouchScreenButton = $MainCanvas/TouchCancelButton
+
 const HUB = preload("res://levels/hub.tscn")
 var credits = load("res://explo/menus/credits_scroll.tscn")
 
@@ -43,6 +47,10 @@ func _ready():
 	saves_control.modulate.a = 0
 	confirm_box.visible = false
 	confirm_box.modulate.a = 0
+	
+	if Settings.touch_mode:
+		back_label.visible = false
+		back_touch_label.visible = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -128,10 +136,17 @@ func _on_button_quit_pressed():
 func settings_closed(save_not_get):
 	if current_open_screen == "settings":
 		current_open_screen = ""
+	if Settings.touch_mode:
+		back_label.visible = false
+		back_touch_label.visible = true
+	else:
+		back_label.visible = true
+		back_touch_label.visible = false
 	
 
 func _input(event):
-	if Input.is_action_just_pressed("back") or Input.is_action_just_pressed("cancel"):
+	if event.is_action_pressed("back") or event.is_action_pressed("cancel"):
+		print("WOOOOOO")
 		if current_open_screen == "credits":
 			credits_canvas.visible = false
 			current_open_screen = ""
@@ -144,11 +159,10 @@ func _input(event):
 		elif current_open_screen == "confirm":
 			hide_confirm_buttons()
 		elif current_open_screen == "delete":
-			current_open_screen = "confirm"
-			delete_control.visible = false
+			_on_button_no_delete_pressed()
 		elif current_open_screen == "copy":
-			current_open_screen = "confirm"
-			copy_control.visible = false
+			_on_button_copy_no_pressed()
+
 
 
 func _on_savefile_1_pressed() -> void:

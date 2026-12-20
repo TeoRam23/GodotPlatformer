@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var max_down_velocity = 300
 @export var show_particles = true
 @export var float_on_spawn = true
+@export var starts_in_lava := false
 
 var lava_can_kill = false
 
@@ -73,6 +74,9 @@ func _physics_process(delta):
 		#print("My velocity.y: ", velocity.y)
 	if !activated:
 		velocity = Vector2.ZERO
+		#visible = false
+	#else:
+		#visible = true
 	
 
 	
@@ -177,6 +181,9 @@ func launch_bubble():
 		float_timer.start()
 		timer_started = true
 	
+	if not starts_in_lava:
+		lava_can_kill = true
+	
 
 	
 
@@ -188,6 +195,7 @@ func _on_lava_detector_body_entered(body):
 
 
 func _on_lava_detector_body_exited(body):
+	#print("left the lava")
 	if activated:
 		#print("I live! ", self)
 		lava_can_kill = true

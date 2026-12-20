@@ -64,7 +64,7 @@ func _process(delta):
 func _physics_process(delta):
 	#print("The Frizz")
 	move_spawn_point(true, delta)
-	if (Input.is_action_just_pressed("musL") and not Settings.touch_mode) or Input.is_action_pressed("musM") or Settings.constant_throwing or (Input.is_action_just_pressed("touchMusL") and Settings.touch_mode):
+	if (Input.is_action_just_pressed("musL") and not Settings.touch_mode) or Input.is_action_pressed("musM") or Settings.constant_throwing or (Input.is_action_just_pressed("start") and Settings.touch_mode):
 		#print("LAUNCH")
 		eject_proj()
 	
@@ -162,7 +162,6 @@ func disable_me():
 		mouse_is_locked = false
 	
 	
-	
 func _input(event):
 	if Input.is_action_just_pressed("free_mouse"):
 		free_mouse = !free_mouse
@@ -239,6 +238,9 @@ func _input(event):
 		touch_stick_sprite.position.x = snappedi(touch_stick_node.position.x, 1)
 		touch_stick_sprite.position.y = snappedi(touch_stick_node.position.y, 1)
 		snap_mouse_tracker()
+	
+	elif Input.is_action_pressed("touchMusL"):
+		Input.action_press("start")
 	
 
 func snap_mouse_tracker():

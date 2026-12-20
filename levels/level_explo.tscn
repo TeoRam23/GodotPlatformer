@@ -492,4 +492,3 @@ shape = SubResource("RectangleShape2D_xntls")
 [node name="ExLavaLauncher3" parent="ObjectHolder" index="39" instance=ExtResource("20_nudyy")]
 position = Vector2(1672, 88)
 blocks_tall = 73
-starts_in_lava = true

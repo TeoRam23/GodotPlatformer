@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bpc3x7u4c7gs4"]
+[gd_scene load_steps=16 format=3 uid="uid://bpc3x7u4c7gs4"]
 
 [ext_resource type="Texture2D" uid="uid://be6v5uor2avxq" path="res://assets/baksplodder/select.png" id="1_hrpo5"]
 [ext_resource type="Script" uid="uid://cx08altr45ro1" path="res://explo/menus/select_world.gd" id="1_oeoox"]
@@ -32,6 +32,9 @@ region = Rect2(64, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_gscdv"]
 atlas = ExtResource("5_os8y6")
 region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u3vp"]
+size = Vector2(144, 48)
 
 [node name="SelectWorld" type="CanvasLayer"]
 process_mode = 3
@@ -257,10 +260,26 @@ text = "?????"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="BackTouchLabel" type="Label" parent="."]
+visible = false
+offset_left = 20.0
+offset_top = 331.0
+offset_right = 134.0
+offset_bottom = 351.0
+theme = ExtResource("2_oebje")
+theme_override_font_sizes/font_size = 16
+text = "Back to hub"
+
 [node name="BackLabel" type="Label" parent="."]
 offset_left = 20.0
-offset_top = 338.0
-offset_right = 55.0
-offset_bottom = 348.0
+offset_top = 339.0
+offset_right = 99.0
+offset_bottom = 349.0
 theme = ExtResource("2_oebje")
-text = "Back to hub: B"
+theme_override_font_sizes/font_size = 8
+text = "Back to hub: Esc"
+
+[node name="TouchCancelButton" type="TouchScreenButton" parent="."]
+position = Vector2(72, 336)
+shape = SubResource("RectangleShape2D_3u3vp")
+action = "cancel"

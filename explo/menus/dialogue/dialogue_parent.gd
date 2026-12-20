@@ -88,7 +88,7 @@ func continue_box():
 		dialogue_label.text = dig.text
 	
 	length_read += 1
-	if dig.top:
+	if dig.top or Settings.touch_mode:
 		dialogue_box.position.y = 24.0
 	else:
 		dialogue_box.position.y = 232.0

@@ -194,7 +194,7 @@ position = Vector2(512, 256)
 texture_normal = SubResource("AtlasTexture_yghxc")
 texture_pressed = SubResource("AtlasTexture_x3lt5")
 shape = SubResource("RectangleShape2D_qvk3y")
-action = "touchMusL"
+action = "start"
 
 [node name="TouchPauseSprite" type="Sprite2D" parent="CanvasLayer/TouchControl"]
 position = Vector2(10, 8)

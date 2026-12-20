@@ -64,6 +64,7 @@ func create_bubble():
 	new_bubble.gravity_scale = gravity_scale
 	new_bubble.max_down_velocity = max_down_velocity
 	new_bubble.lava_can_kill = !starts_in_lava
+	new_bubble.starts_in_lava = starts_in_lava
 	new_bubble.show_particles = show_particles
 	new_bubble.float_on_spawn = float_on_spawn
 	#print("Launcher: ",new_bubble.show_particles)

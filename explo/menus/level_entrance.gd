@@ -41,6 +41,9 @@ func _input(event):
 			elif event.is_action_pressed("cancel"):
 				print("this is running fsr")
 				hide_selection()
+	
+	if event.is_action_pressed("cancel"):
+		print("ahah, so it doing")
 
 
 func show_selection():
