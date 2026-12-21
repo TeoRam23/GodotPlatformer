@@ -35,6 +35,7 @@ var pellet_audio := 1.0
 
 var screen_size = 0
 var true_colors = true
+var touch_transparency := 0.5
 
 
 # Called when the node enters the scene tree for the first time.
@@ -76,6 +77,7 @@ func save_settings():
 	
 	file.store_var(screen_size)
 	file.store_var(true_colors)
+	file.store_var(touch_transparency)
 		
 	print("###########HOOOOOOOOOOOOOOOO saved this setting i think! #####################")
 	
@@ -108,6 +110,7 @@ func load_settings():
 		
 		screen_size = file.get_var()
 		true_colors = file.get_var()
+		touch_transparency = file.get_var()
 		
 		file.close()
 	else:

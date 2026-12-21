@@ -16,6 +16,9 @@ extends CanvasLayer
 @onready var level_title_label = $LevelTitleBox/LevelTitleLabel
 @onready var title_timer = $LevelTitleBox/TitleTimer
 
+@onready var touch_pause_sprite: Sprite2D = $TouchPauseSprite
+@onready var touch_pause_button: TouchScreenButton = $TouchPauseButton
+
 var our_johnnies = 0
 
 @export var show_extras = false
@@ -34,6 +37,9 @@ func _ready():
 		time_label.visible = false
 	if !Settings.show_death_counter:
 		death_container.visible = false
+	if Settings.touch_mode:
+		touch_pause_sprite.visible = true
+		touch_pause_button.visible = true
 	
 	
 	update_deaths()

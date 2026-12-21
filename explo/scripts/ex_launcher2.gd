@@ -18,11 +18,12 @@ extends Node2D
 @onready var rotation_neglecter = $RotationNeglecter
 @onready var mouse_tracker = $RotationNeglecter/MouseTracker
 @onready var mouse_sprite = $RotationNeglecter/MouseSprite
-@onready var touch_control = $CanvasLayer/TouchControl
-@onready var touch_base_sprite = $CanvasLayer/TouchControl/TouchBaseSprite
-@onready var stick_base = $CanvasLayer/TouchControl/StickBase
-@onready var touch_stick_node = $CanvasLayer/TouchControl/StickBase/TouchStickNode
-@onready var touch_stick_sprite = $CanvasLayer/TouchControl/StickBase/TouchStickSprite
+@onready var touch_canvas: CanvasLayer = $TouchCanvas
+@onready var touch_control = $TouchCanvas/TouchControl
+@onready var touch_base_sprite = $TouchCanvas/TouchControl/TouchBaseSprite
+@onready var stick_base = $TouchCanvas/TouchControl/StickBase
+@onready var touch_stick_node = $TouchCanvas/TouchControl/StickBase/TouchStickNode
+@onready var touch_stick_sprite = $TouchCanvas/TouchControl/StickBase/TouchStickSprite
 @onready var audio_throw: AudioStreamPlayer = $AudioThrow
 
 var low_gravity = false
@@ -47,7 +48,8 @@ func _ready():
 	
 	settings_locked_cursor = Settings.locked_cursor
 	if Settings.touch_mode:
-		touch_control.visible = true
+		touch_canvas.visible = true
+		touch_control.modulate.a = Settings.touch_transparency
 	
 	if Settings.remember_cursor_position:
 		mouse_tracker.position = VariableManager.saved_cursor_position
@@ -214,7 +216,7 @@ func _input(event):
 		
 	#if event is InputEventScreenTouch and not Input.is_action_pressed("cancel"):
 		#touch_dragging = true
-	elif event is InputEventScreenDrag and not Input.is_action_pressed("cancel"):
+	elif event is InputEventScreenDrag and not Input.is_action_pressed("cancel") and Settings.touch_mode:
 		#print(event.position)
 		var mouse_pos = stick_base.get_local_mouse_position()
 		

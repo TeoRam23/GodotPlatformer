@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://wmo3puxyqs0n"]
+[gd_scene load_steps=12 format=3 uid="uid://wmo3puxyqs0n"]
 
 [ext_resource type="Script" uid="uid://cvyv82pnf51rj" path="res://explo/menus/level_overlay.gd" id="1_7sbsu"]
 [ext_resource type="Texture2D" uid="uid://cdy1xfp3ele0b" path="res://assets/baksplodder/verd 2/2-1.png" id="1_yy58h"]
@@ -7,10 +7,18 @@
 [ext_resource type="Theme" uid="uid://orfmj4nnrmfj" path="res://explo/menus/label_theme.tres" id="3_owmad"]
 [ext_resource type="Texture2D" uid="uid://cr062qmcyxjmr" path="res://assets/Johnny.png" id="5_akm07"]
 [ext_resource type="Texture2D" uid="uid://lorv6yab6nwm" path="res://assets/KeyIcon.png" id="7_uh156"]
+[ext_resource type="Texture2D" uid="uid://dtjngorkt6v44" path="res://assets/TouchButtons.png" id="8_sgbkt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp30f"]
 atlas = ExtResource("5_akm07")
 region = Rect2(1, 0, 14, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7qpf"]
+atlas = ExtResource("8_sgbkt")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgbkt"]
+size = Vector2(72, 72)
 
 [node name="LevelOverlay" type="CanvasLayer"]
 process_mode = 3
@@ -132,6 +140,17 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme = ExtResource("3_owmad")
 text = "x 0"
+
+[node name="TouchPauseSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(10, 8)
+texture = SubResource("AtlasTexture_m7qpf")
+
+[node name="TouchPauseButton" type="TouchScreenButton" parent="."]
+visible = false
+position = Vector2(36, 36)
+shape = SubResource("RectangleShape2D_sgbkt")
+action = "cancel"
 
 [node name="LevelTitleBox" type="ColorRect" parent="."]
 visible = false
