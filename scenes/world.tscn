@@ -1,8 +1,9 @@
-[gd_scene load_steps=14 format=3 uid="uid://gvvlurri1oxg"]
+[gd_scene load_steps=15 format=3 uid="uid://gvvlurri1oxg"]
 
 [ext_resource type="Script" uid="uid://ctaiaf78ggi4o" path="res://scripts/world.gd" id="1_84gyr"]
 [ext_resource type="PackedScene" uid="uid://bqgfhbrla7xcn" path="res://explo/menus/pause_menu.tscn" id="2_d0hiu"]
 [ext_resource type="PackedScene" uid="uid://bb17idu0u5etn" path="res://explo/scenes/ex_camera_boundary.tscn" id="2_o6vwm"]
+[ext_resource type="Texture2D" uid="uid://bgge2udjt757l" path="res://assets/background_test.png" id="2_o8fc1"]
 [ext_resource type="PackedScene" uid="uid://ngj3qa1yihrq" path="res://scenes/player.tscn" id="2_xarxi"]
 [ext_resource type="Resource" uid="uid://e2jdkah8x3vy" path="res://data/ExploMovementData.tres" id="4_drt8f"]
 [ext_resource type="Script" uid="uid://cr37yu5vjlen7" path="res://levels/BlackScreen.gd" id="4_e8sar"]
@@ -43,6 +44,19 @@ polygon = PackedVector2Array(-320, -24, -272, -128, -227, -53, -192, -96, -161, 
 position = Vector2(320, 0)
 color = Color(0.109804, 0.329412, 0.133333, 1)
 polygon = PackedVector2Array(-320, -24, -272, -128, -227, -53, -192, -96, -161, -62, -96, -152, -32, -88, 7, -78, 67, -130, 112, -64, 161, -38, 200, -88, 239, -50, 296, -104, 320, -24, 320, 184, -320, 184)
+
+[node name="CanvasBackgroundTest" type="CanvasLayer" parent="."]
+layer = -10
+visible = false
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+z_index = -4000
+scroll_scale = Vector2(0.3, 0)
+repeat_size = Vector2(640, 0)
+
+[node name="BackgroundTest" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(320, 180)
+texture = ExtResource("2_o8fc1")
 
 [node name="REFFERECNE" type="Sprite2D" parent="."]
 visible = false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dc2amnlofb31d"]
+[gd_scene load_steps=20 format=3 uid="uid://dc2amnlofb31d"]
 
 [ext_resource type="Shader" uid="uid://kyb5h1fsso21" path="res://explo/scripts/ex_world_color.gdshader" id="1_p42ow"]
 [ext_resource type="Script" uid="uid://770wvu517e3g" path="res://explo/scripts/ex_dissa_activator.gd" id="1_wx8i4"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dowst0b3gyyt1" path="res://assets/color_maps/dissablocks/dissablock_color2.png" id="5_aqjnp"]
 [ext_resource type="Texture2D" uid="uid://dhsv2e211favg" path="res://assets/color_maps/dissablocks/dissablock_color4.png" id="6_q0pp4"]
 [ext_resource type="Texture2D" uid="uid://cfc34dcuqwg4b" path="res://assets/DissaActiMush.png" id="8_d13uv"]
+[ext_resource type="PackedScene" uid="uid://c8ww5ij3x8m3c" path="res://explo/scenes/audio_positional_2d.tscn" id="9_3e5rs"]
+[ext_resource type="AudioStream" uid="uid://dclbmoeeji2sn" path="res://assets/Sounds/dissa-activate-1.wav" id="10_b014p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0uo50"]
 shader = ExtResource("1_p42ow")
@@ -105,3 +107,7 @@ damping_max = 60.92
 scale_amount_max = 3.0
 scale_amount_curve = SubResource("Curve_rad3j")
 color = Color(0.32941177, 0.5254902, 0.92941177, 1)
+
+[node name="AudioActivate2D" parent="." instance=ExtResource("9_3e5rs")]
+stream = ExtResource("10_b014p")
+volume_db = 4.622

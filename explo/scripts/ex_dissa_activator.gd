@@ -6,6 +6,7 @@ var activated = false
 
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var shplipp_particle = $ShplippParticle
+@onready var audio_activate_2d: AudioStreamPlayer2D = $AudioActivate2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -34,6 +35,7 @@ func explode():
 		
 		animated_sprite.set_frame_and_progress(1, 0)
 		shplipp_particle.emitting = true
+		audio_activate_2d.play()
 		
 		var dissablocks = get_tree().get_nodes_in_group("DissaBlock")
 		for block in dissablocks:
