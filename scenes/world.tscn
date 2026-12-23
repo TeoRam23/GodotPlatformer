@@ -50,6 +50,7 @@ layer = -10
 visible = false
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
+visible = false
 z_index = -4000
 scroll_scale = Vector2(0.3, 0)
 repeat_size = Vector2(640, 0)
@@ -67,19 +68,104 @@ z_index = -13
 [node name="Player" parent="." instance=ExtResource("2_xarxi")]
 movement_data = ExtResource("4_drt8f")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="LevelCompleted" parent="CanvasLayer" instance=ExtResource("5_p5eiv")]
+[node name="CanvasComplete" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="BlackScreen" type="ColorRect" parent="CanvasLayer"]
+[node name="LevelCompletedOld" parent="CanvasComplete" instance=ExtResource("5_p5eiv")]
+visible = false
+
+[node name="LevelCompleted" type="ColorRect" parent="CanvasComplete"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.058000006, 0.058000006, 0.1, 0.5019608)
+
+[node name="YouDidLabel" type="Label" parent="CanvasComplete/LevelCompleted"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 145.0
+offset_right = 495.0
+offset_bottom = 215.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 56
+text = "You did it."
+
+[node name="New RecordLabel" type="Label" parent="CanvasComplete/LevelCompleted"]
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_top = 145.0
+offset_right = 539.0
+offset_bottom = 215.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 56
+text = "New record!"
+horizontal_alignment = 1
+
+[node name="TimeLabels" type="Control" parent="CanvasComplete"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BestTimeLabel" type="Label" parent="CanvasComplete/TimeLabels"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 216.0
+offset_right = 318.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.780392, 0.0901961, 0.239216, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Best time:"
+horizontal_alignment = 2
+
+[node name="BestTimeNumber" type="Label" parent="CanvasComplete/TimeLabels"]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 216.0
+offset_right = 396.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.780392, 0.0901961, 0.239216, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "0:00.00"
+
+[node name="YourTimeLabel" type="Label" parent="CanvasComplete/TimeLabels"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 239.0
+offset_right = 318.0
+offset_bottom = 259.0
+theme_override_colors/font_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Your time:"
+horizontal_alignment = 2
+
+[node name="YourTimeNumber" type="Label" parent="CanvasComplete/TimeLabels"]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 239.0
+offset_right = 396.0
+offset_bottom = 259.0
+theme_override_colors/font_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "0:00.00"
+
+[node name="BlackScreen" type="ColorRect" parent="CanvasComplete"]
 visible = false
 offset_right = 1280.0
 offset_bottom = 360.0
 color = Color(0.05882353, 0.05882353, 0.101960786, 1)
 script = ExtResource("4_e8sar")
 
-[node name="Line" type="ColorRect" parent="CanvasLayer/BlackScreen"]
+[node name="Line" type="ColorRect" parent="CanvasComplete/BlackScreen"]
 process_mode = 3
 visible = false
 layout_mode = 0
@@ -88,7 +174,7 @@ offset_right = -10.0
 offset_bottom = 360.0
 color = Color(0.2158, 0.2158, 0.26, 1)
 
-[node name="Line2" type="ColorRect" parent="CanvasLayer/BlackScreen"]
+[node name="Line2" type="ColorRect" parent="CanvasComplete/BlackScreen"]
 process_mode = 3
 visible = false
 layout_mode = 0

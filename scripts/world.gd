@@ -7,11 +7,20 @@ extends Node2D
 @export var hub = false
 @export var bonus = false
 
-@onready var level_completed = $CanvasLayer/LevelCompleted
-@onready var black_screen = $CanvasLayer/BlackScreen
 @onready var poof_level_animation = $PoofLevelAnimation
 @onready var pause_menu = $PauseMenu
 @onready var level_overlay = $LevelOverlay
+
+@onready var canvas_complete: CanvasLayer = $CanvasComplete
+@onready var level_completed: ColorRect = $CanvasComplete/LevelCompleted
+@onready var you_did_label: Label = $CanvasComplete/LevelCompleted/YouDidLabel
+@onready var new_record_label: Label = $"CanvasComplete/LevelCompleted/New RecordLabel"
+@onready var black_screen = $CanvasComplete/BlackScreen
+@onready var time_labels: Control = $CanvasComplete/TimeLabels
+@onready var best_time_label: Label = $CanvasComplete/TimeLabels/BestTimeLabel
+@onready var best_time_number: Label = $CanvasComplete/TimeLabels/BestTimeNumber
+@onready var your_time_label: Label = $CanvasComplete/TimeLabels/YourTimeLabel
+@onready var your_time_number: Label = $CanvasComplete/TimeLabels/YourTimeNumber
 
 var johnny_collected = false
 
@@ -77,30 +86,23 @@ func _ready():
 			#Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	
 func show_level_completed():
-	level_completed.show() #gjør level_complete synlig
-	#get_tree().paused = true
-	await get_tree().create_timer(1).timeout
-	#waiting = true
-	await poof_level_animation.hide_level()
+	var level_time = level_overlay.time_label.time_elapsed
+	var path := scene_file_path
+	var my_current_name := path.get_file().get_basename()
+	var this_level = {"id": my_current_name, "title": title, "completed": true, "best_time": level_time, "johnny_collected": johnny_collected}
+	handle_complete_screen(this_level)
 	#await black_screen.transition_level()
 	#await LevelTransition.fade_to_black()
 	
 	# i variablemanager gjør dette ingenting, men jeg vil ikke fjerne det enda
 	# JO i overlay brukes dette for å holde tittelen oppe hvis man dør før den forsvinner!
 	VariableManager.current_title_time = 3
-	
 	if johnny_collected:
 		VariableManager.up_the_johnnies()
 	
-	var level_time = level_overlay.time_label.time_elapsed
-	
-	var path := scene_file_path
-	var my_current_name := path.get_file().get_basename()
-	#print("new naming: ",my_current_name)
-	#print("old naming: ",get_tree().current_scene.name)
 	# id-en blir &"ekte_id" og det er helt greit at & er der, det går bra
-	var this_level = {"id": my_current_name, "title": title, "completed": true, "best_time": level_time, "johnny_collected": johnny_collected}
 	VariableManager.update_level_to(this_level)
+	
 	
 	# dette er for å åpne opp en annen bane
 	if unlock_level_path:
@@ -114,10 +116,18 @@ func show_level_completed():
 		
 	VariableManager.save_variables()
 	
+	
+	# vi lagrer all informasjonen med én gang du klarer banen, men før du venter til neste bane
+	await get_tree().create_timer(1).timeout
+	await poof_level_animation.hide_level()
+	
+	
 	# hvis next_level ikke er satt, drar vi tilbake til hub, så kan man fortsette å spille
 	if not next_level is PackedScene:
 		# bruker change_scene_to_file siden jeg allerede gjør dette i pause menu. Finnes kanskje en bedre måte å gjøre dette
 		get_tree().change_scene_to_file("res://levels/hub.tscn")
+	elif Settings.speedrun_mode:
+		get_tree().reload_current_scene()
 	else:
 		get_tree().change_scene_to_packed(next_level)
 	#LevelTransition.fade_from_black()
@@ -202,6 +212,42 @@ func _input(event):
 
 func lets_collect_johnny():
 	johnny_collected = true
+
+func handle_complete_screen(new_level: Dictionary):
+	var old_level = VariableManager.find_level(name)
+	if old_level.completed == false:
+		time_labels.visible = false
+		canvas_complete.visible = true
+	else:
+		if new_level.best_time < old_level.best_time:
+			# vis new record info
+			you_did_label.visible = false
+			new_record_label.visible = true
+			best_time_label.text = "New best time:"
+			best_time_number.text = format_time(new_level.best_time)
+			your_time_label.visible = false
+			your_time_number.visible = false
+			pass
+		else:
+			# vis begge tidene
+			best_time_number.text = format_time(old_level.best_time)
+			your_time_number.text = format_time(new_level.best_time)
+		
+		canvas_complete.visible = true
+	
+
+func format_time(time: float) -> String:
+	var show_time = snappedf(time, 0.01666666666667)
+	var minutes = int(floor(show_time * 0.01666666666667)) % 60
+	var hours = int(floor(show_time / 3600))
+	var seconds = int(show_time) % 60
+	var millis = (show_time - floor(show_time)) * 1000
+	var time_text = "%02d:%02d.%03d" % [minutes, seconds, millis]
+	if hours:
+		time_text = str(hours)+":" + time_text
+	return time_text
+
+
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:

@@ -507,7 +507,6 @@ offset_left = 112.0
 offset_top = 56.0
 offset_right = 528.0
 offset_bottom = 296.0
-scroll_vertical = 44
 
 [node name="BoxGameplay" type="VBoxContainer" parent="ScrollGameplay"]
 custom_minimum_size = Vector2(393, 0)
@@ -543,6 +542,13 @@ layout_mode = 2
 focus_mode = 0
 theme = SubResource("Theme_rdlvj")
 text = "Show Death Counter"
+script = ExtResource("3_lsjbt")
+
+[node name="speedrun_mode" type="CheckButton" parent="ScrollGameplay/BoxGameplay/BoxStatsSettings"]
+layout_mode = 2
+focus_mode = 0
+theme = SubResource("Theme_rdlvj")
+text = "Speedrun Mode"
 script = ExtResource("3_lsjbt")
 
 [node name="ButtonAudioParent" parent="ScrollGameplay/BoxGameplay/BoxStatsSettings" instance=ExtResource("10_o435n")]
@@ -912,6 +918,7 @@ text = "Challenges "
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_game_timer" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_level_timer" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/show_death_counter" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
+[connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxStatsSettings/speedrun_mode" to="ScrollGameplay/BoxGameplay/BoxStatsSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxMouseSettings/locked_cursor" to="ScrollGameplay/BoxGameplay/BoxMouseSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxMouseSettings/remember_cursor_position" to="ScrollGameplay/BoxGameplay/BoxMouseSettings/ButtonAudioParent" method="_on_pressed"]
 [connection signal="pressed" from="ScrollGameplay/BoxGameplay/BoxTouchControls/touch_mode" to="ScrollGameplay/BoxGameplay/BoxTouchControls/ButtonAudioParent" method="_on_pressed"]
