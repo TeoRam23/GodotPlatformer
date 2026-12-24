@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://dpo2jb0120xxp"]
+[gd_scene load_steps=59 format=3 uid="uid://dpo2jb0120xxp"]
 
 [ext_resource type="Script" uid="uid://b5cmxn8y3gr13" path="res://explo/menus/settings/settings_menu.gd" id="1_2i17m"]
 [ext_resource type="Texture2D" uid="uid://dtj85unf52raa" path="res://assets/baksplodder/settings.png" id="2_aonyn"]
@@ -91,6 +91,19 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgcgv"]
+bg_color = Color(1, 1, 1, 1)
+anti_aliasing = false
+anti_aliasing_size = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3f04"]
+content_margin_left = 6.0
+bg_color = Color(0.29, 0.29, 0.29, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0vlq"]
+bg_color = Color(0.28627452, 0.28627452, 0.28627452, 1)
+
 [sub_resource type="Theme" id="Theme_rdlvj"]
 CheckButton/colors/font_color = Color(1, 1, 1, 1)
 CheckButton/colors/font_focus_color = Color(1, 1, 1, 1)
@@ -125,6 +138,15 @@ PopupMenu/icons/radio_checked = ExtResource("7_c22rk")
 PopupMenu/icons/radio_unchecked = ExtResource("8_c22rk")
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_c22rk")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_o435n")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_qgcgv")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_qgcgv")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_qgcgv")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_k3f04")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_b0vlq")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pew01"]
+draw_center = false
+border_color = Color(0.780392, 0.0901961, 0.239216, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkdn3"]
 
@@ -290,7 +312,6 @@ focus_mode = 0
 text = "denne settingen"
 
 [node name="ScrollVideo" type="ScrollContainer" parent="."]
-visible = false
 custom_minimum_size = Vector2(416, 140)
 offset_left = 112.0
 offset_top = 56.0
@@ -502,11 +523,14 @@ volume_db = -8.032
 bus = &"Pellet"
 
 [node name="ScrollGameplay" type="ScrollContainer" parent="."]
+visible = false
 custom_minimum_size = Vector2(416, 140)
 offset_left = 112.0
 offset_top = 56.0
 offset_right = 528.0
 offset_bottom = 296.0
+theme = SubResource("Theme_rdlvj")
+scroll_vertical = 71
 
 [node name="BoxGameplay" type="VBoxContainer" parent="ScrollGameplay"]
 custom_minimum_size = Vector2(393, 0)
@@ -604,6 +628,8 @@ layout_mode = 2
 [node name="LabelTouchTransparency" type="Label" parent="ScrollGameplay/BoxGameplay/BoxTouchControls/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_pew01")
 text = " Transparency"
 
 [node name="touch_transparency" type="HSlider" parent="ScrollGameplay/BoxGameplay/BoxTouchControls/HBoxContainer"]

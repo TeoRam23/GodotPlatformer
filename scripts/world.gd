@@ -63,7 +63,7 @@ func _ready():
 	# forteller manager at denne banen er tilgjengelig, men er ikke klart enda
 	var this_level = {"id": get_tree().current_scene.name, "title": title, "completed": false, "best_time": -1.0, "johnny_collected": false}
 	VariableManager.update_level_to(this_level)
-	
+
 	# hvis vi er i vanlig bane spiller vi musikk bassert på verdenen
 	# hvis ikke spiller vi spesifikk musikk for hubben
 	if hub:
@@ -86,11 +86,14 @@ func _ready():
 			#Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	
 func show_level_completed():
+	var old_level = VariableManager.find_level(name).duplicate()
 	var level_time = level_overlay.time_label.time_elapsed
+	if Settings.no_walking or Settings.constant_throwing or Settings.zero_gravity or VariableManager.character_id == 2:
+		level_time = 359999
 	var path := scene_file_path
 	var my_current_name := path.get_file().get_basename()
 	var this_level = {"id": my_current_name, "title": title, "completed": true, "best_time": level_time, "johnny_collected": johnny_collected}
-	handle_complete_screen(this_level)
+	handle_complete_screen(this_level, old_level)
 	#await black_screen.transition_level()
 	#await LevelTransition.fade_to_black()
 	
@@ -121,12 +124,11 @@ func show_level_completed():
 	await get_tree().create_timer(1).timeout
 	await poof_level_animation.hide_level()
 	
-	
 	# hvis next_level ikke er satt, drar vi tilbake til hub, så kan man fortsette å spille
 	if not next_level is PackedScene:
 		# bruker change_scene_to_file siden jeg allerede gjør dette i pause menu. Finnes kanskje en bedre måte å gjøre dette
 		get_tree().change_scene_to_file("res://levels/hub.tscn")
-	elif Settings.speedrun_mode:
+	elif Settings.speedrun_mode and old_level.completed == true:
 		get_tree().reload_current_scene()
 	else:
 		get_tree().change_scene_to_packed(next_level)
@@ -197,6 +199,7 @@ func _input(event):
 			#elif mouse_pos.y >= screen_pos.y + windows_size.y * 0.5 - 0.5:
 				#new_mouse_pos.y = 1
 			
+			# Dette brukes ikke mer!
 			VariableManager.mouse_warped = Vector2(0, 0)
 			if new_mouse_pos != old_mouse_pos and 2 == 1:
 				Input.warp_mouse(new_mouse_pos)
@@ -207,15 +210,14 @@ func _input(event):
 					VariableManager.mouse_warped.y = new_mouse_pos.y
 				
 				print("warped mate")
-			########## Spørre chatgpt om ideer for å forbedre? ja pls jeg liker ikke dette :[
 		
 
 func lets_collect_johnny():
 	johnny_collected = true
 
-func handle_complete_screen(new_level: Dictionary):
-	var old_level = VariableManager.find_level(name)
-	if old_level.completed == false:
+func handle_complete_screen(new_level: Dictionary, old_level: Dictionary):
+	if old_level.completed == false \
+	or Settings.no_walking or Settings.constant_throwing or Settings.zero_gravity or VariableManager.character_id == 2:
 		time_labels.visible = false
 		canvas_complete.visible = true
 	else:
@@ -244,7 +246,7 @@ func format_time(time: float) -> String:
 	var millis = (show_time - floor(show_time)) * 1000
 	var time_text = "%02d:%02d.%03d" % [minutes, seconds, millis]
 	if hours:
-		time_text = str(hours)+":" + time_text
+		time_text = str(int(hours))+":" + time_text
 	return time_text
 
 

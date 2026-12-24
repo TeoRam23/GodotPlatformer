@@ -131,5 +131,5 @@ func format_time(time_elapsed):
 	var millis = (show_time - floor(show_time)) * 1000
 	var time_text = "%02d:%02d.%03d" % [minutes, seconds, millis]
 	if hours:
-		time_text = str(hours)+":" + time_text
+		time_text = str(int(hours))+":" + time_text
 	return str(time_text)
