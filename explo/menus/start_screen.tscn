@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://b4v32h58y4ln7"]
+[gd_scene load_steps=17 format=3 uid="uid://b4v32h58y4ln7"]
 
 [ext_resource type="Script" uid="uid://dybfaacu0tgum" path="res://explo/menus/start_screen.gd" id="1_ftw5e"]
 [ext_resource type="PackedScene" uid="uid://urp3w6vehxpx" path="res://explo/menus/TrueColorFilter.tscn" id="2_42bs3"]
@@ -13,6 +13,21 @@
 [ext_resource type="Texture2D" uid="uid://b35apscsff3h1" path="res://assets/SavefileNormal.png" id="8_tlqkm"]
 [ext_resource type="Texture2D" uid="uid://bnqgvqkadpjdu" path="res://assets/SavefileHover.png" id="9_6ip36"]
 [ext_resource type="Texture2D" uid="uid://d3ukc2a62t2nj" path="res://assets/SavefileArrow.png" id="10_6ip36"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6m07"]
+bg_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p6m07"]
 size = Vector2(144, 48)
@@ -59,6 +74,8 @@ theme_override_constants/separation = 16
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("3_u7mx0")
+theme_override_colors/font_disabled_color = Color(0.57254905, 0.57254905, 0.57254905, 1)
+theme_override_styles/disabled = SubResource("StyleBoxFlat_p6m07")
 text = "Start
 "
 

@@ -4,6 +4,7 @@ extends Node2D
 @onready var settings_menu = $SettingsMenu
 
 @onready var main_control: Control = $MainCanvas/Control
+@onready var button_start: Button = $MainCanvas/Control/VBoxContainer/ButtonStart
 @onready var saves_control: Control = $SavesCanvas/SavesControl
 @onready var savefile_box: HBoxContainer = $SavesCanvas/SavesControl/SavefileBox
 @onready var confirm_box: VBoxContainer = $SavesCanvas/SavesControl/ConfirmBox
@@ -42,6 +43,7 @@ func _ready():
 	Events.pls_save_settings_yall.connect(settings_closed)
 	MusicPlayer.play_hub_music()
 	setup_times_and_deaths()
+	
 	
 	saves_control.visible = false
 	saves_control.modulate.a = 0
@@ -139,6 +141,7 @@ func settings_closed(save_not_get):
 	if Settings.touch_mode:
 		back_label.visible = false
 		back_touch_label.visible = true
+		button_start.disabled = false
 	else:
 		back_label.visible = true
 		back_touch_label.visible = false
@@ -162,6 +165,8 @@ func _input(event):
 			_on_button_no_delete_pressed()
 		elif current_open_screen == "copy":
 			_on_button_copy_no_pressed()
+	elif event is InputEventScreenTouch and Settings.touch_mode == false:
+		button_start.disabled = true
 
 
 

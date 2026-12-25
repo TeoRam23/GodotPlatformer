@@ -33,6 +33,15 @@ func _ready():
 	if bonus:
 		theme = bonus_theme
 	
+	# Finner ut om vi har slått gold eller diamond time på denne banen
+	var did_we_beat = ""
+	if level_vars.has("best_time"):
+		did_we_beat = VariableManager.compare_time_to_gd(level_vars.best_time, level_part)
+		
+	if did_we_beat == "diamond":
+		theme_type_variation = "diamond"
+	elif did_we_beat == "gold":
+		theme_type_variation = "gold"
 	
 	if level_vars or !canceled:
 		#print("ye: ", level_id)
