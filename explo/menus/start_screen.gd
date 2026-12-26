@@ -44,6 +44,9 @@ func _ready():
 	MusicPlayer.play_hub_music()
 	setup_times_and_deaths()
 	
+	# endrer denne slik at man alltid starter ved verden 1 portalen når man åpner en save
+	VariableManager.world_we_entered = "1"
+	
 	
 	saves_control.visible = false
 	saves_control.modulate.a = 0

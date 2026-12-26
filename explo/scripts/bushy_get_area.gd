@@ -22,6 +22,13 @@ extends Area2D
 @onready var spacebar_indicator: Node2D = $SpacebarIndicator
 @onready var spacebar_indicator2: Node2D = $BushyNpcArea2/SpacebarIndicator
 
+@onready var audio_clap: AudioStreamPlayer = $AudioClap
+@onready var audio_peek: AudioStreamPlayer = $AudioPeek
+@onready var audio_retreat: AudioStreamPlayer = $AudioRetreat
+@onready var audio_leep: AudioStreamPlayer = $AudioLeep
+@onready var audio_land: AudioStreamPlayer = $AudioLand
+@onready var audio_swap: AudioStreamPlayer = $AudioSwap
+
 @export var force_unactivated := false
 @export var force_all_johnnies := false
 
@@ -164,6 +171,8 @@ func swap_bushy():
 	elif VariableManager.character_id == 2:
 		Events.swap_character(0)
 	
+	audio_swap.play()
+	
 	VariableManager.save_variables()
 
 func handle_swappage():
@@ -179,3 +188,19 @@ func handle_swappage():
 		bushy_play_sprite.visible = false
 		jeffrey_play_sprite.visible = true
 		jeffrey_particle.emitting = true
+
+
+func _on_bushy_get_animation_frame_changed() -> void:
+	if bushy_get_animation.frame == 4:
+		#audio_clap.play()
+		var tim = get_tree().create_timer(0.24, true)
+		await tim.timeout
+		audio_peek.play()
+	elif bushy_get_animation.frame == 9:
+		audio_retreat.play()
+	elif bushy_get_animation.frame == 11:
+		var tim = get_tree().create_timer(0.5, true)
+		await tim.timeout
+		audio_leep.play()
+	elif bushy_get_animation.frame == 28:
+		audio_land.play()

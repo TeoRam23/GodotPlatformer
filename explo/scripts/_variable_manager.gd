@@ -23,7 +23,7 @@ static var character_id = 0
 
 static var johnny_activated = false
 
-static var current_title_time = 3
+static var current_title_time = 3 ## lagres ikke i savefile! Men det går bra
 
 #static var mouse_warped = Vector2.ZERO
 
@@ -33,9 +33,9 @@ static  var levels_completed = []
 
 static var pausing_disabled = false
 
-static var world_we_entered = "1"
+static var world_we_entered = "1" ## lagres ikke i savefile! Men det håndteres i start screen
 
-static var saved_cursor_position = Vector2(75, 0)
+static var saved_cursor_position = Vector2(75, 0) ## lagres ikke i savefile! Men det går bra
 
 static var opened_johnny_gate = false
 static var opened_w5_gate = false

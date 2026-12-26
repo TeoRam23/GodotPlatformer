@@ -29,6 +29,8 @@ var is_jeffrey := false
 @onready var audio_leep: AudioStreamPlayer = $AudioLeep
 @onready var audio_land: AudioStreamPlayer = $AudioLand
 
+@onready var audio_swap: AudioStreamPlayer = $AudioSwap
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -121,6 +123,8 @@ func swap_johnny():
 		Events.swap_character(1)
 	elif VariableManager.character_id == 1:
 		Events.swap_character(0)
+	
+	audio_swap.play()
 	
 	print("Wait we johns? ", VariableManager.johnny_activated)
 	

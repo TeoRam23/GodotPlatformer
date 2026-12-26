@@ -38,9 +38,9 @@ script = ExtResource("1_sfhf0")
 [node name="TrueColorFilter" parent="." instance=ExtResource("2_0op6b")]
 
 [node name="CreditsContainer" type="VBoxContainer" parent="."]
-offset_top = 360.0
+offset_top = 96.0
 offset_right = 640.0
-offset_bottom = 720.0
+offset_bottom = 456.0
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
@@ -63,12 +63,38 @@ layout_mode = 2
 texture = ExtResource("5_bsyq8")
 stretch_mode = 3
 
+[node name="PadderTitle" type="Label" parent="CreditsContainer"]
+layout_mode = 2
+theme = ExtResource("2_hpqrj")
+theme_override_colors/font_color = Color(0.780392, 0.0901961, 0.239216, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="SplodeyLabel1" type="Label" parent="CreditsContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme = ExtResource("2_hpqrj")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "Based on \"Splodey\" "
+horizontal_alignment = 1
+
+[node name="SplodeyLabel2" type="Label" parent="CreditsContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme = ExtResource("2_hpqrj")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "by Send it Studios"
+horizontal_alignment = 1
+
 [node name="Padder" type="Label" parent="CreditsContainer"]
 layout_mode = 2
 theme = ExtResource("2_hpqrj")
 theme_override_colors/font_color = Color(0.780392, 0.0901961, 0.239216, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 80
 horizontal_alignment = 1
 
 [node name="AutoContainer" type="VBoxContainer" parent="CreditsContainer"]
@@ -123,4 +149,22 @@ theme = SubResource("Theme_tnxpq")
 theme_override_font_sizes/font_size = 8
 text = "Skip ->"
 
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.6999999999999997
+one_shot = true
+autostart = true
+
+[node name="LabelTimer1" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
+autostart = true
+
+[node name="LabelTimer2" type="Timer" parent="."]
+wait_time = 1.4
+one_shot = true
+autostart = true
+
 [connection signal="pressed" from="SkipButton" to="." method="_on_skip_button_pressed"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="LabelTimer1" to="." method="_on_label_timer_1_timeout"]
+[connection signal="timeout" from="LabelTimer2" to="." method="_on_label_timer_2_timeout"]

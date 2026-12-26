@@ -104,6 +104,9 @@ func play_bonus_music():
 func play_johnny_music():
 	_play_music(JOHNNY_APPEAR, -27.0)
 
+func play_credits_music():
+	_play_music(WORLD_TWO_2, -24.0)
+
 func fade_out_music():
 	var tween = get_tree().create_tween().set_parallel(true)
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
