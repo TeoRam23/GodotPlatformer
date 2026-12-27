@@ -17,6 +17,9 @@ extends HBoxContainer
 @onready var bonus_e: Button = $ExtraContainer/BonusE
 @onready var padding_e: ColorRect = $ExtraContainer/PaddingE
 
+@onready var gold_label: Label = $"../IconBonusContainer/ChallengeTimeContainer/GoldLabel"
+@onready var diamond_label: Label = $"../IconBonusContainer/ChallengeTimeContainer/DiamondLabel"
+
 @onready var icon_no_walking: TextureRect = $"../IconBonusContainer/IconNoWalking"
 @onready var icon_constant_throwing: TextureRect = $"../IconBonusContainer/IconConstantThrowing"
 @onready var icon_perfection: TextureRect = $"../IconBonusContainer/IconPerfection"
@@ -41,8 +44,11 @@ func _ready():
 	#print(buttons)
 	for butt in buttons:
 		if butt.is_in_group("level_button_group"):
+			# Det burde kanskje ikke være button som endrer på labelene, men det virker så jeg beholder det
 			butt.label = level_title
 			butt.time_label = best_time_label
+			butt.gold_label = gold_label
+			butt.diamond_label = diamond_label
 			
 			butt.tin_no_walking = icon_no_walking
 			butt.tin_constant_throwing = icon_constant_throwing

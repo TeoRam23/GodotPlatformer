@@ -206,7 +206,11 @@ func _ready():
 	save_variables()
 	save_file_used = starting_savefile
 	load_variables()
-	#print(levels_completed)
+	
+	# Prøver å finne ut hvorfor Explo-1 ikke lagres... noen ganger sier den at den er completed, men ikke alle andre ganger
+	for level in levels_completed:
+		if level.id == "Explo-1":
+			print("here's what we have",level)
 	
 	
 	Events.pls_player_died.connect(up_the_death)
@@ -232,13 +236,18 @@ func find_level(level_id) -> Dictionary:
 
 func update_level_to(updated_level):
 	#{"id": string, "title": string, "completed": bool, "best_time": time, "johnny_collected": bool}
+	print(updated_level)
 	for level in levels_completed:
 		
 		if level.id == updated_level.id:
+			print("ye we are here...", level)
 			if updated_level.completed:
+				print("it should be completing...", level.completed, updated_level.completed)
+				print("what we have here:", level)
 				if updated_level.johnny_collected:
 					level.johnny_collected = true
 				if !level.completed:
+					print("and we are completing........")
 					level.completed = updated_level.completed
 					level.best_time = updated_level.best_time
 				elif updated_level.best_time < level.best_time:
@@ -261,7 +270,7 @@ func update_level_to(updated_level):
 	updated_level["constant_throwing"] = false
 	updated_level["perfection"] = false
 	updated_level["zero_gravity"] = false
-	
+	print("we are putting it back in!")
 	levels_completed.append(updated_level)
 
 func delete_saved_level(level_victim_id):

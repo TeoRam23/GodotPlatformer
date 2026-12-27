@@ -12,6 +12,8 @@ var level_world
 
 var label: Label
 var time_label: Label
+var gold_label: Label
+var diamond_label: Label
 
 var tin_no_walking: TextureRect
 var tin_constant_throwing: TextureRect
@@ -101,7 +103,23 @@ func _on_mouse_entered():
 			time_label.text = format_time(level_vars.best_time)
 		else:
 			time_label.text = "??:??.???"
-			
+	
+	if gold_label is Label:
+		if level_vars and level_vars.completed \
+		and VariableManager.gold_times.has(level_vars.id):
+			gold_label.visible = true
+			gold_label.text = format_time(VariableManager.gold_times[level_vars.id])
+		else:
+			gold_label.visible = false
+			gold_label.text = "??:??.???"
+	if diamond_label is Label:
+		if level_vars and level_vars.completed \
+		and VariableManager.diamond_times.has(level_vars.id):
+			diamond_label.visible = true
+			diamond_label.text = format_time(VariableManager.diamond_times[level_vars.id])
+		else:
+			diamond_label.visible = false
+			diamond_label.text = "??:??.???"
 			
 	if tin_no_walking is TextureRect:
 		tin_no_walking.visible = false
