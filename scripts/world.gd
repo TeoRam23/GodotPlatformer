@@ -22,6 +22,13 @@ extends Node2D
 @onready var your_time_label: Label = $CanvasComplete/TimeLabels/YourTimeLabel
 @onready var your_time_number: Label = $CanvasComplete/TimeLabels/YourTimeNumber
 
+@onready var back_front_1: Sprite2D = $ParallaxFront/BackFront1
+@onready var back_front_2: Sprite2D = $ParallaxFront/BackFront2
+@onready var back_middle_1: Sprite2D = $ParallaxMiddle/BackMiddle1
+@onready var back_middle_2: Sprite2D = $ParallaxMiddle/BackMiddle2
+@onready var back_back_2: Sprite2D = $ParallaxBack/BackBack2
+
+
 var johnny_collected = false
 
 var first_frame = true
@@ -63,6 +70,15 @@ func _ready():
 	# forteller manager at denne banen er tilgjengelig, men er ikke klart enda
 	var this_level = {"id": get_tree().current_scene.name, "title": title, "completed": false, "best_time": -1.0, "johnny_collected": false}
 	VariableManager.update_level_to(this_level)
+	
+	var level_world = int(name.split()[0])
+	if level_world == 2 or 1==1:
+		back_front_2.visible = true
+		back_middle_2.visible = true
+		back_back_2.visible = true
+	else:
+		back_front_1.visible = true
+		back_middle_1.visible = true
 
 	# hvis vi er i vanlig bane spiller vi musikk bassert på verdenen
 	# hvis ikke spiller vi spesifikk musikk for hubben

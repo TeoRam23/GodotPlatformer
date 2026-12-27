@@ -1,13 +1,17 @@
-[gd_scene load_steps=15 format=3 uid="uid://gvvlurri1oxg"]
+[gd_scene load_steps=19 format=3 uid="uid://gvvlurri1oxg"]
 
 [ext_resource type="Script" uid="uid://ctaiaf78ggi4o" path="res://scripts/world.gd" id="1_84gyr"]
 [ext_resource type="PackedScene" uid="uid://bqgfhbrla7xcn" path="res://explo/menus/pause_menu.tscn" id="2_d0hiu"]
+[ext_resource type="Texture2D" uid="uid://rw5p1xsxdxv0" path="res://assets/background_2b.png" id="2_lakw3"]
 [ext_resource type="PackedScene" uid="uid://bb17idu0u5etn" path="res://explo/scenes/ex_camera_boundary.tscn" id="2_o6vwm"]
-[ext_resource type="Texture2D" uid="uid://bgge2udjt757l" path="res://assets/background_test.png" id="2_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://cgg1n36jjjep3" path="res://assets/background_test_2.png" id="2_o8fc1"]
 [ext_resource type="PackedScene" uid="uid://ngj3qa1yihrq" path="res://scenes/player.tscn" id="2_xarxi"]
+[ext_resource type="Texture2D" uid="uid://cv1ea5j2wdcer" path="res://assets/background_test_2f.png" id="3_xo05s"]
 [ext_resource type="Resource" uid="uid://e2jdkah8x3vy" path="res://data/ExploMovementData.tres" id="4_drt8f"]
 [ext_resource type="Script" uid="uid://cr37yu5vjlen7" path="res://levels/BlackScreen.gd" id="4_e8sar"]
+[ext_resource type="Texture2D" uid="uid://co1cke4q0jggk" path="res://assets/background_2m.png" id="4_pm21f"]
 [ext_resource type="PackedScene" uid="uid://bir4jub48arg0" path="res://scenes/level_completed.tscn" id="5_p5eiv"]
+[ext_resource type="Texture2D" uid="uid://bd7xtaccrtg1j" path="res://assets/background_2f.png" id="6_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://bp6i4h0qqv3m2" path="res://explo/scenes/poof_level_animation.tscn" id="6_k0t07"]
 [ext_resource type="PackedScene" uid="uid://wmo3puxyqs0n" path="res://explo/menus/level_overlay.tscn" id="7_2d4fg"]
 [ext_resource type="PackedScene" uid="uid://pcet7370equ0" path="res://tilemaps/background_tile_map.tscn" id="7_d8fia"]
@@ -49,15 +53,45 @@ polygon = PackedVector2Array(-320, -24, -272, -128, -227, -53, -192, -96, -161, 
 layer = -10
 visible = false
 
-[node name="Parallax2D" type="Parallax2D" parent="."]
+[node name="ParallaxBack" type="Parallax2D" parent="."]
+z_index = -4000
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(640, 0)
+
+[node name="BackBack2" type="Sprite2D" parent="ParallaxBack"]
 visible = false
+position = Vector2(320, 180)
+texture = ExtResource("2_lakw3")
+
+[node name="ParallaxMiddle" type="Parallax2D" parent="."]
+z_index = -4000
+scroll_scale = Vector2(0.2, 0)
+repeat_size = Vector2(640, 0)
+
+[node name="BackMiddle1" type="Sprite2D" parent="ParallaxMiddle"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("2_o8fc1")
+
+[node name="BackMiddle2" type="Sprite2D" parent="ParallaxMiddle"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("4_pm21f")
+
+[node name="ParallaxFront" type="Parallax2D" parent="."]
 z_index = -4000
 scroll_scale = Vector2(0.3, 0)
 repeat_size = Vector2(640, 0)
 
-[node name="BackgroundTest" type="Sprite2D" parent="Parallax2D"]
+[node name="BackFront1" type="Sprite2D" parent="ParallaxFront"]
+visible = false
 position = Vector2(320, 180)
-texture = ExtResource("2_o8fc1")
+texture = ExtResource("3_xo05s")
+
+[node name="BackFront2" type="Sprite2D" parent="ParallaxFront"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("6_2lf6f")
 
 [node name="REFFERECNE" type="Sprite2D" parent="."]
 visible = false
