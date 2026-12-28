@@ -85,7 +85,7 @@ func _ready():
 		back_front_3.visible = true
 		back_middle_3.visible = true
 		back_lava_3.visible = true
-	elif level_world == 4 or 1==1:
+	elif level_world == 4:
 		back_stars_4.visible = true
 	else:
 		back_front_1.visible = true
