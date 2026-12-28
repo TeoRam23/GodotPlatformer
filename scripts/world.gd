@@ -23,10 +23,15 @@ extends Node2D
 @onready var your_time_number: Label = $CanvasComplete/TimeLabels/YourTimeNumber
 
 @onready var back_front_1: Sprite2D = $ParallaxFront/BackFront1
-@onready var back_front_2: Sprite2D = $ParallaxFront/BackFront2
 @onready var back_middle_1: Sprite2D = $ParallaxMiddle/BackMiddle1
-@onready var back_middle_2: Sprite2D = $ParallaxMiddle/BackMiddle2
 @onready var back_back_2: Sprite2D = $ParallaxBack/BackBack2
+@onready var back_middle_2: Sprite2D = $ParallaxMiddle/BackMiddle2
+@onready var back_front_2: Sprite2D = $ParallaxFront/BackFront2
+@onready var back_middle_3: Sprite2D = $ParallaxMiddle/BackMiddle3
+@onready var back_front_3: Sprite2D = $ParallaxFront/BackFront3
+@onready var back_lava_3: Sprite2D = $ParallaxLava/BackLava3
+@onready var parallax_lava: Parallax2D = $ParallaxLava
+@onready var back_stars_4: Sprite2D = $ParallaxStars/BackStars4
 
 
 var johnny_collected = false
@@ -72,10 +77,16 @@ func _ready():
 	VariableManager.update_level_to(this_level)
 	
 	var level_world = int(name.split()[0])
-	if level_world == 2 or 1==1:
+	if level_world == 2:
 		back_front_2.visible = true
 		back_middle_2.visible = true
 		back_back_2.visible = true
+	elif level_world == 3:
+		back_front_3.visible = true
+		back_middle_3.visible = true
+		back_lava_3.visible = true
+	elif level_world == 4 or 1==1:
+		back_stars_4.visible = true
 	else:
 		back_front_1.visible = true
 		back_middle_1.visible = true
@@ -283,3 +294,11 @@ func _notification(what):
 		#black_screen.position.x += 1
 		#call_deferred("reveal_level")
 	
+#func _process(delta: float) -> void:
+	#
+	#parallax_lava.scroll_offset.x += 1.0
+
+
+func _on_timer_timeout() -> void:
+	parallax_lava.scroll_offset.x -= 4.0
+	pass # Replace with function body.

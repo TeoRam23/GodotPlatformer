@@ -1,15 +1,17 @@
-[gd_scene load_steps=19 format=3 uid="uid://gvvlurri1oxg"]
+[gd_scene load_steps=23 format=3 uid="uid://gvvlurri1oxg"]
 
 [ext_resource type="Script" uid="uid://ctaiaf78ggi4o" path="res://scripts/world.gd" id="1_84gyr"]
 [ext_resource type="PackedScene" uid="uid://bqgfhbrla7xcn" path="res://explo/menus/pause_menu.tscn" id="2_d0hiu"]
 [ext_resource type="Texture2D" uid="uid://rw5p1xsxdxv0" path="res://assets/background_2b.png" id="2_lakw3"]
 [ext_resource type="PackedScene" uid="uid://bb17idu0u5etn" path="res://explo/scenes/ex_camera_boundary.tscn" id="2_o6vwm"]
 [ext_resource type="Texture2D" uid="uid://cgg1n36jjjep3" path="res://assets/background_test_2.png" id="2_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://ceyhdb3itmi0x" path="res://assets/background_4s.png" id="2_oo54l"]
 [ext_resource type="PackedScene" uid="uid://ngj3qa1yihrq" path="res://scenes/player.tscn" id="2_xarxi"]
 [ext_resource type="Texture2D" uid="uid://cv1ea5j2wdcer" path="res://assets/background_test_2f.png" id="3_xo05s"]
 [ext_resource type="Resource" uid="uid://e2jdkah8x3vy" path="res://data/ExploMovementData.tres" id="4_drt8f"]
 [ext_resource type="Script" uid="uid://cr37yu5vjlen7" path="res://levels/BlackScreen.gd" id="4_e8sar"]
 [ext_resource type="Texture2D" uid="uid://co1cke4q0jggk" path="res://assets/background_2m.png" id="4_pm21f"]
+[ext_resource type="Texture2D" uid="uid://c1m1sgky05xr1" path="res://assets/background_3m.png" id="5_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://bir4jub48arg0" path="res://scenes/level_completed.tscn" id="5_p5eiv"]
 [ext_resource type="Texture2D" uid="uid://bd7xtaccrtg1j" path="res://assets/background_2f.png" id="6_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://bp6i4h0qqv3m2" path="res://explo/scenes/poof_level_animation.tscn" id="6_k0t07"]
@@ -17,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://pcet7370equ0" path="res://tilemaps/background_tile_map.tscn" id="7_d8fia"]
 [ext_resource type="PackedScene" uid="uid://cvw8xn4ess4ap" path="res://tilemaps/level_tile_map.tscn" id="7_f4qgx"]
 [ext_resource type="PackedScene" uid="uid://bflgygrmh01rj" path="res://tilemaps/ex_object_tilemap.tscn" id="8_6ii2e"]
+[ext_resource type="Texture2D" uid="uid://b31el0vb4krfp" path="res://assets/background_3f.png" id="8_7iits"]
+[ext_resource type="Texture2D" uid="uid://bwnao6qsbldrx" path="res://assets/background_3l.png" id="9_7iits"]
 [ext_resource type="PackedScene" uid="uid://urp3w6vehxpx" path="res://explo/menus/TrueColorFilter.tscn" id="10_jhx03"]
 
 [node name="World" type="Node2D"]
@@ -53,6 +57,16 @@ polygon = PackedVector2Array(-320, -24, -272, -128, -227, -53, -192, -96, -161, 
 layer = -10
 visible = false
 
+[node name="ParallaxStars" type="Parallax2D" parent="."]
+z_index = -4000
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(640, 0)
+
+[node name="BackStars4" type="Sprite2D" parent="ParallaxStars"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("2_oo54l")
+
 [node name="ParallaxBack" type="Parallax2D" parent="."]
 z_index = -4000
 scroll_scale = Vector2(0.1, 0)
@@ -78,6 +92,11 @@ visible = false
 position = Vector2(320, 180)
 texture = ExtResource("4_pm21f")
 
+[node name="BackMiddle3" type="Sprite2D" parent="ParallaxMiddle"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("5_2lf6f")
+
 [node name="ParallaxFront" type="Parallax2D" parent="."]
 z_index = -4000
 scroll_scale = Vector2(0.3, 0)
@@ -92,6 +111,25 @@ texture = ExtResource("3_xo05s")
 visible = false
 position = Vector2(320, 180)
 texture = ExtResource("6_2lf6f")
+
+[node name="BackFront3" type="Sprite2D" parent="ParallaxFront"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("8_7iits")
+
+[node name="ParallaxLava" type="Parallax2D" parent="."]
+z_index = -4000
+scroll_scale = Vector2(0.3, 0)
+repeat_size = Vector2(640, 0)
+
+[node name="BackLava3" type="Sprite2D" parent="ParallaxLava"]
+visible = false
+position = Vector2(320, 180)
+texture = ExtResource("9_7iits")
+
+[node name="Timer" type="Timer" parent="ParallaxLava"]
+wait_time = 0.5
+autostart = true
 
 [node name="REFFERECNE" type="Sprite2D" parent="."]
 visible = false
@@ -233,3 +271,5 @@ visible = false
 [node name="ExObjectTilemap" parent="." instance=ExtResource("8_6ii2e")]
 
 [node name="ObjectHolder" type="Node" parent="."]
+
+[connection signal="timeout" from="ParallaxLava/Timer" to="." method="_on_timer_timeout"]
