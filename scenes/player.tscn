@@ -609,6 +609,7 @@ scale_amount_min = 0.3
 scale_amount_max = 0.3
 
 [node name="Liner" parent="." instance=ExtResource("5_fplat")]
+process_mode = 4
 z_index = -1
 z_as_relative = false
 position = Vector2(0, -1)

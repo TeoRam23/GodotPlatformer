@@ -72,8 +72,11 @@ func _ready():
 	
 	Events.pls_johnny_collected.connect(lets_collect_johnny)
 	
+	# Select level button krever at navnet på filen gjelder som id, så da må vi gjøre det her og
+	var path := scene_file_path
+	var my_current_name := path.get_file().get_basename()
 	# forteller manager at denne banen er tilgjengelig, men er ikke klart enda
-	var this_level = {"id": get_tree().current_scene.name, "title": title, "completed": false, "best_time": -1.0, "johnny_collected": false}
+	var this_level = {"id": my_current_name, "title": title, "completed": false, "best_time": -1.0, "johnny_collected": false}
 	VariableManager.update_level_to(this_level)
 	
 	var level_world = int(name.split()[0])
@@ -113,12 +116,13 @@ func _ready():
 			#Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	
 func show_level_completed():
-	var old_level = VariableManager.find_level(name).duplicate()
+	var path := scene_file_path
+	var my_current_name := path.get_file().get_basename()
+	
+	var old_level = VariableManager.find_level(my_current_name).duplicate()
 	var level_time = level_overlay.time_label.time_elapsed
 	if Settings.no_walking or Settings.constant_throwing or Settings.zero_gravity or VariableManager.character_id == 2:
 		level_time = 359999
-	var path := scene_file_path
-	var my_current_name := path.get_file().get_basename()
 	var this_level = {"id": my_current_name, "title": title, "completed": true, "best_time": level_time, "johnny_collected": johnny_collected}
 	handle_complete_screen(this_level, old_level)
 	#await black_screen.transition_level()
@@ -136,10 +140,15 @@ func show_level_completed():
 	
 	# dette er for å åpne opp en annen bane
 	if unlock_level_path:
+		
 		var load_level = load(unlock_level_path)
 		if load_level != null:
+			# Vi finner id fra selve fila siden det er den vi refererrer når vi lagrer og finner leveler
+			var level_part = unlock_level_path.get_file()
+			level_part = level_part.substr(0, level_part.rfind("."))
+			
 			var instanced_level = load_level.instantiate()
-			var unlock_level = {"id": instanced_level.name, "title": instanced_level.title, "completed": false, "best_time": -1.0, "johnny_collected": false}
+			var unlock_level = {"id": level_part, "title": instanced_level.title, "completed": false, "best_time": -1.0, "johnny_collected": false}
 			VariableManager.update_level_to(unlock_level)
 			instanced_level.free()
 		load_level = null
@@ -172,6 +181,7 @@ func un_pause():
 
 func _input(event):
 	if event.is_action_pressed("cancel") and not waiting and not VariableManager.pausing_disabled:
+		
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		if not Settings.touch_mode:
 			Input.warp_mouse(get_window().size * 0.5)

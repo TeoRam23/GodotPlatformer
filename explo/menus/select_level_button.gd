@@ -22,11 +22,12 @@ var tin_zero_gravity: TextureRect
 
 var any_vars = false
 
+@onready var johnny_sprite: Sprite2D = $JohnnySprite
+@onready var key_sprite: Sprite2D = $KeySprite
 @onready var button_audio_parent: Node2D = $ButtonAudioParent
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	
 	var level_part = the_level.get_file()
 	level_part = level_part.substr(0, level_part.rfind("."))
 	level_vars = VariableManager.find_level(level_part)
@@ -44,6 +45,14 @@ func _ready():
 		theme_type_variation = "diamond"
 	elif did_we_beat == "gold":
 		theme_type_variation = "gold"
+	
+	if level_vars.has("johnny_collected"):
+		if level_vars.johnny_collected:
+			johnny_sprite.visible = true
+	
+	if VariableManager.level_keys.has(level_part):
+		print("ye we have: ", level_part)
+		key_sprite.visible = true
 	
 	if level_vars or !canceled:
 		#print("ye: ", level_id)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cpbfqml7h216p"]
+[gd_scene load_steps=25 format=3 uid="uid://cpbfqml7h216p"]
 
 [ext_resource type="Script" uid="uid://c5qpeejghg3tb" path="res://explo/scripts/ex_johnny_collectable.gd" id="1_8q400"]
 [ext_resource type="Texture2D" uid="uid://cr062qmcyxjmr" path="res://assets/Johnny.png" id="1_b7q6n"]
@@ -136,12 +136,8 @@ animations = [{
 }]
 
 [sub_resource type="Curve" id="Curve_h8c4g"]
-_data = [Vector2(0.253247, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.252747), -0.846154, 0.0, 0, 0]
+_data = [Vector2(0.253247, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.4821355, 0.0, 0, 0]
 point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_dgrfa"]
-offsets = PackedFloat32Array(0.761905, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="ExJohnnyCollectable" type="Area2D"]
 collision_layer = 0
@@ -154,6 +150,7 @@ shape = SubResource("CircleShape2D_b8txv")
 disabled = true
 
 [node name="CollisionShapeBox" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_2iuds")
 
@@ -191,7 +188,6 @@ scale_amount_min = 3.0
 scale_amount_max = 5.0
 scale_amount_curve = SubResource("Curve_h8c4g")
 color = Color(0.3825, 0.553917, 0.85, 1)
-color_ramp = SubResource("Gradient_dgrfa")
 script = ExtResource("3_xfcbq")
 
 [node name="AudioJohnnyGet" type="AudioStreamPlayer" parent="."]

@@ -10,7 +10,7 @@ extends CanvasLayer
 @onready var death_container = $MarginContainer/VBoxContainer/DeathContainer
 @onready var other_container = $MarginContainer/VBoxContainer/OtherContainer
 @onready var johnny_container: HBoxContainer = $MarginContainer/VBoxContainer/OtherContainer/JohnnyContainer
-@onready var coin_container: HBoxContainer = $MarginContainer/VBoxContainer/OtherContainer/CoinContainer
+@onready var coin_container: Control = $MarginContainer/VBoxContainer/OtherContainer/CoinContainer
 
 @onready var level_title_box = $LevelTitleBox
 @onready var level_title_label = $LevelTitleBox/LevelTitleLabel

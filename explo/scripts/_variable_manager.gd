@@ -373,18 +373,13 @@ func find_level(level_id) -> Dictionary:
 
 func update_level_to(updated_level):
 	#{"id": string, "title": string, "completed": bool, "best_time": time, "johnny_collected": bool}
-	print(updated_level)
 	for level in levels_completed:
 		
 		if level.id == updated_level.id:
-			print("ye we are here...", level)
 			if updated_level.completed:
-				print("it should be completing...", level.completed, updated_level.completed)
-				print("what we have here:", level)
 				if updated_level.johnny_collected:
 					level.johnny_collected = true
 				if !level.completed:
-					print("and we are completing........")
 					level.completed = updated_level.completed
 					level.best_time = updated_level.best_time
 				elif updated_level.best_time < level.best_time:
@@ -407,7 +402,7 @@ func update_level_to(updated_level):
 	updated_level["constant_throwing"] = false
 	updated_level["perfection"] = false
 	updated_level["zero_gravity"] = false
-	print("we are putting it back in!")
+	#print("we are putting it back in!")
 	levels_completed.append(updated_level)
 
 func delete_saved_level(level_victim_id):
@@ -425,12 +420,13 @@ func up_the_keys(level_id: String):
 	var key_taken = false
 	for level in level_keys:
 		if level == level_id:
-			print("denne er her allerede")
+			#print("denne er her allerede")
 			key_taken = true
 	if key_taken:
-		print("key er tatt, gjør ingenting")
+		pass
+		#print("key er tatt, gjør ingenting")
 	else:
-		print("dette er en ny key, la oss lagre den!")
+		#print("dette er en ny key, la oss lagre den!")
 		#keys_collected += 1
 		level_keys.append(level_id)
 

@@ -12,8 +12,11 @@ var im_taken = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	var this_level = VariableManager.find_level(get_tree().current_scene.name)
-	print(this_level)
+	
+	var path := get_tree().current_scene.scene_file_path
+	var level_current_name := path.get_file().get_basename()
+	
+	var this_level = VariableManager.find_level(level_current_name)
 	if this_level:
 		if this_level.johnny_collected:
 			disable_me()

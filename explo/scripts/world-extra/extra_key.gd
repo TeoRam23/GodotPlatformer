@@ -7,7 +7,9 @@ var root_name
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	root_name = get_tree().current_scene.name
+	#root_name = get_tree().current_scene.name
+	var path := get_tree().current_scene.scene_file_path
+	root_name = path.get_file().get_basename()
 	
 	for key in VariableManager.level_keys:
 		if key == root_name:

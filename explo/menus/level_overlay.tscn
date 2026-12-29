@@ -121,21 +121,19 @@ size_flags_vertical = 0
 theme = ExtResource("3_owmad")
 text = "x 0"
 
-[node name="CoinContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/OtherContainer"]
+[node name="CoinContainer" type="Control" parent="MarginContainer/VBoxContainer/OtherContainer"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/OtherContainer/CoinContainer"]
-custom_minimum_size = Vector2(14, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-mouse_filter = 2
+[node name="TextureRect" type="Sprite2D" parent="MarginContainer/VBoxContainer/OtherContainer/CoinContainer"]
+position = Vector2(7, 4.5)
 texture = ExtResource("7_uh156")
-stretch_mode = 2
 
 [node name="CoinLabel" type="Label" parent="MarginContainer/VBoxContainer/OtherContainer/CoinContainer"]
-layout_mode = 2
+layout_mode = 0
+offset_left = 17.0
+offset_right = 32.0
+offset_bottom = 10.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme = ExtResource("3_owmad")
@@ -147,7 +145,6 @@ position = Vector2(10, 8)
 texture = SubResource("AtlasTexture_m7qpf")
 
 [node name="TouchPauseButton" type="TouchScreenButton" parent="."]
-visible = false
 position = Vector2(36, 36)
 shape = SubResource("RectangleShape2D_sgbkt")
 action = "cancel"
