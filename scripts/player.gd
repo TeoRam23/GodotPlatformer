@@ -54,6 +54,7 @@ var prevelocity = Vector2(0.0, 0.0)
 @onready var launch_particle_timer: Timer = $LaunchParticle/LaunchParticleTimer
 @onready var dead_particle = $DeadParticle2
 @onready var ground_poof_particle = $GroundPoofParticle2
+@onready var animated_death: AnimatedSprite2D = $AnimatedDeath
 
 @onready var johnny_particle: CPUParticles2D = $JohnnyParticle
 @onready var jeffrey_particle: CPUParticles2D = $JeffreyParticle
@@ -388,7 +389,11 @@ func disable_player(do_particles: bool):
 	set_physics_process(false)
 	animated_sprite_2d.visible = false
 	launch_particle.emitting = false
-	dead_particle.emitting = do_particles
+	#dead_particle.emitting = do_particles
+	if do_particles:
+		animated_death.visible = true
+		animated_death.frame = 0
+		animated_death.play()
 	is_disabled = true
 
 func enable_player():
@@ -887,6 +892,12 @@ func button_presses(delta):
 func starting_animation():
 	sprite_holder.visible = false
 	
+	animated_death.visible = true
+	animated_death.frame = 29
+	animated_death.speed_scale = -1.0
+	animated_death.play()
+	animated_death.process_mode = PROCESS_MODE_ALWAYS
+	
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
 	start_delay.start()
@@ -897,10 +908,11 @@ func _on_start_delay_timeout() -> void:
 	VariableManager.pausing_disabled = false
 	#Events.start_delay_finished()
 	Events.call_deferred("start_delay_finished")
-	print("YEA")
 	sprite_holder.visible = true
-	#dead_particle.speed_scale = -2
-	#dead_particle.emitting = true
+	animated_death.visible = false
+	animated_death.frame = 0
+	animated_death.speed_scale = 1.0
+	animated_death.process_mode = PROCESS_MODE_INHERIT
 
 
 func johnnify():

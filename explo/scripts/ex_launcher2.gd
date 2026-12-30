@@ -55,10 +55,16 @@ func _ready():
 	if Settings.remember_cursor_position:
 		mouse_tracker.position = VariableManager.saved_cursor_position
 	
+	new_projectile()
+	
+	
 	if Settings.start_delay:
 		process_mode = Node.PROCESS_MODE_ALWAYS
-	
-	new_projectile()
+	else:
+		if (Input.is_action_pressed("musL") and not Settings.touch_mode) \
+		or (Input.is_action_just_pressed("start") and Settings.touch_mode):
+			await get_tree().process_frame
+			eject_proj()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -274,3 +280,8 @@ func save_position_for_later():
 
 func make_pausable():
 	process_mode = PROCESS_MODE_PAUSABLE
+	if (Input.is_action_pressed("musL") and not Settings.touch_mode) \
+	or (Input.is_action_just_pressed("start") and Settings.touch_mode):
+		# Må vente til neste frame fordi projectile finner ingen bodies mens alt er paused
+		await get_tree().process_frame
+		eject_proj()
