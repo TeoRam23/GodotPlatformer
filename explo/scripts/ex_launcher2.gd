@@ -45,6 +45,7 @@ func _ready():
 	Events.pls_general_leaving.connect(save_position_for_later)
 	Events.pls_resetting_level.connect(save_position_for_later)
 	Events.pls_finished_hide_level_particles.connect(save_position_for_later)
+	Events.pls_start_delay_finished.connect(make_pausable)
 	
 	settings_locked_cursor = Settings.locked_cursor
 	if Settings.touch_mode:
@@ -53,6 +54,9 @@ func _ready():
 	
 	if Settings.remember_cursor_position:
 		mouse_tracker.position = VariableManager.saved_cursor_position
+	
+	if Settings.start_delay:
+		process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	new_projectile()
 
@@ -66,7 +70,8 @@ func _process(delta):
 func _physics_process(delta):
 	#print("The Frizz")
 	move_spawn_point(true, delta)
-	if (Input.is_action_just_pressed("musL") and not Settings.touch_mode) or Input.is_action_pressed("musM") or Settings.constant_throwing or (Input.is_action_just_pressed("start") and Settings.touch_mode):
+	if ((Input.is_action_just_pressed("musL") and not Settings.touch_mode) or Input.is_action_pressed("musM") or Settings.constant_throwing or (Input.is_action_just_pressed("start") and Settings.touch_mode)) \
+		and not get_tree().paused:
 		#print("LAUNCH")
 		eject_proj()
 	
@@ -74,7 +79,7 @@ func _physics_process(delta):
 func eject_proj():
 	#print("LAUNCHING 1! ", process_priority)
 	#var number = get_tree().get_nodes_in_group("projectile")
-	if proj_timer.time_left > 0:# and number.size() > 1:
+	if proj_timer.time_left > 0 and Settings.launch_buffer:# and number.size() > 1:
 		return
 	
 	#if spawn_point.get_overlapping_bodies():
@@ -266,3 +271,6 @@ func lower_gravity():
 func save_position_for_later():
 	if Settings.remember_cursor_position:
 		VariableManager.saved_cursor_position = mouse_tracker.position
+
+func make_pausable():
+	process_mode = PROCESS_MODE_PAUSABLE

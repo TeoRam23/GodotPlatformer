@@ -468,6 +468,10 @@ floor_snap_length = 3.0
 safe_margin = 0.001
 script = ExtResource("1_7n2kp")
 movement_data = ExtResource("2_tf3sn")
+low_gravity = null
+low_gravity_scale = null
+low_gravity_fall_speed = null
+zero_gravity = null
 debug = false
 
 [node name="SpriteHolder" type="Node2D" parent="."]
@@ -800,6 +804,7 @@ one_shot = true
 
 [node name="start_delay" type="Timer" parent="."]
 process_mode = 3
+wait_time = 0.5
 one_shot = true
 
 [node name="AudioDeath" type="AudioStreamPlayer" parent="."]

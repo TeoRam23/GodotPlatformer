@@ -24,6 +24,7 @@ signal pls_finished_hide_level_particles
 signal pls_tp_player
 signal pls_send_camera_node
 signal pls_johnny_activated
+signal pls_start_delay_finished
 
 func projectile_hit():
 	pls_shake.emit()
@@ -91,3 +92,6 @@ func send_camera_node(camera: Camera2D):
 
 func johnny_activated():
 	pls_johnny_activated.emit()
+
+func start_delay_finished():
+	pls_start_delay_finished.emit()

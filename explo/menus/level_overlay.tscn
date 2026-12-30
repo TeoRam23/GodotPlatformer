@@ -52,6 +52,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="AllTimeLabel" type="Label" parent="MarginContainer/VBoxContainer/AllTimeControl"]
+process_priority = -1
 layout_mode = 0
 offset_right = 48.0
 offset_bottom = 10.0
@@ -66,6 +67,8 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="TimeLabel" type="Label" parent="MarginContainer/VBoxContainer/TimeControl"]
+process_priority = -1
+process_physics_priority = -1
 modulate = Color(0.465, 0.481333, 0.5, 1)
 custom_minimum_size = Vector2(17.985, 0)
 layout_mode = 0

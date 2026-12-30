@@ -10,18 +10,24 @@ func _ready():
 	Events.pls_player_died.connect(stop_time)
 	Events.level_completed.connect(stop_time)
 	Events.pls_general_leaving.connect(stop_time)
+	Events.pls_enter_extra.connect(stop_time)
+	Events.pls_start_delay_finished.connect(start_time)
 	if all_timer:
 		time_elapsed = VariableManager.all_time
+	if Settings.start_delay:
+		time_stop = true
+		update_time(0.0, false)
 
 
 
 func _process(delta):
 	if !time_stop:
-		update_time(delta)
+		update_time(delta, true)
 
 
-func update_time(delta):
-	time_elapsed += delta
+func update_time(delta: float, actually_update: bool):
+	if actually_update:
+		time_elapsed += delta
 	#time_elapsed += 0.01666666666667
 	var show_time = snappedf(time_elapsed, 0.01666666666667)
 	var minutes = int(floor(show_time * 0.01666666666667)) % 60

@@ -9,6 +9,9 @@ extends CanvasLayer
 func _ready():
 	Events.pls_player_died.connect(reset_level)
 	Events.pls_play_hide_level_particles.connect(hide_level)
+	Events.pls_start_delay_finished.connect(make_pausable)
+	if Settings.start_delay:
+		process_mode = PROCESS_MODE_ALWAYS
 	reveal_level()
 
 
@@ -63,3 +66,6 @@ func do_timer(seconds):
 		#black_screen.visible = false
 		#cpu_particles_2d_2.emitting = true
 		#await get_tree().create_timer(0.25).timeout
+
+func make_pausable():
+	process_mode = PROCESS_MODE_PAUSABLE

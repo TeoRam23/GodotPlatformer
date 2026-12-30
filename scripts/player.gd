@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var low_gravity_scale = 0.51
 @export var low_gravity_fall_speed = 279
 @export var zero_gravity = false
+@export var hub := false
 var main_data : PlayerMovementData
 
 var air_jump = true
@@ -95,8 +96,12 @@ func _ready():
 	johnnify()
 	show_switch_particles = true
 	
-	if 1 == 2:
-		starting_animation()
+	if Settings.start_delay:
+		if hub:
+			_on_start_delay_timeout()
+		else:
+			starting_animation()
+		
 
 func _physics_process(delta):
 	
@@ -733,10 +738,11 @@ func launch_me(angle, power):
 	#print("MY ANGLE: ",rad_to_deg(angle))
 	#power = -410
 	
-	if launch_delay.time_left > 0:
-		return
-	
-	launch_delay.start()
+	if Settings.launch_buffer:
+		if launch_delay.time_left > 0:
+			return
+		
+		launch_delay.start()
 	
 	var cuisine = cos(angle)
 	var sine = sin(angle)
@@ -879,15 +885,20 @@ func button_presses(delta):
 
 
 func starting_animation():
-	visible = false
+	sprite_holder.visible = false
 	
 	get_tree().paused = true
+	VariableManager.pausing_disabled = true
 	start_delay.start()
 
 func _on_start_delay_timeout() -> void:
 	#return
 	get_tree().paused = false
-	visible = true
+	VariableManager.pausing_disabled = false
+	#Events.start_delay_finished()
+	Events.call_deferred("start_delay_finished")
+	print("YEA")
+	sprite_holder.visible = true
 	#dead_particle.speed_scale = -2
 	#dead_particle.emitting = true
 

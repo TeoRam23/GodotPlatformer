@@ -103,6 +103,7 @@ scale_amount_curve = SubResource("Curve_ffnsc")
 color = Color(0, 0.92156863, 0.7607843, 1)
 
 [node name="NewParticles2D" type="CPUParticles2D" parent="."]
+z_index = 1
 position = Vector2(24, -26)
 emitting = false
 amount = 128
@@ -158,6 +159,7 @@ color = Color(0, 0.92156863, 0.7607843, 1)
 
 [node name="SHHPPFFRect" type="ColorRect" parent="."]
 visible = false
+z_index = 1
 offset_left = 9.0
 offset_top = -385.0
 offset_right = 39.0
@@ -165,6 +167,7 @@ offset_bottom = -25.0
 color = Color(0, 0.92156863, 0.7607843, 1)
 
 [node name="SHHPPFFParticle" type="CPUParticles2D" parent="."]
+z_index = 1
 position = Vector2(24, -24)
 emitting = false
 amount = 64
