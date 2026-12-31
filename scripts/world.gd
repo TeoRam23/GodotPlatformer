@@ -258,6 +258,7 @@ func handle_complete_screen(new_level: Dictionary, old_level: Dictionary):
 		time_labels.visible = false
 		canvas_complete.visible = true
 	else:
+		var did_we_beat = ""
 		if new_level.best_time < old_level.best_time:
 			# vis new record info
 			you_did_label.visible = false
@@ -266,11 +267,22 @@ func handle_complete_screen(new_level: Dictionary, old_level: Dictionary):
 			best_time_number.text = format_time(new_level.best_time)
 			your_time_label.visible = false
 			your_time_number.visible = false
-			pass
+			
+			did_we_beat = VariableManager.compare_time_to_gd(new_level.best_time, new_level.id)
 		else:
 			# vis begge tidene
 			best_time_number.text = format_time(old_level.best_time)
 			your_time_number.text = format_time(new_level.best_time)
+			
+			did_we_beat = VariableManager.compare_time_to_gd(old_level.best_time, new_level.id)
+		
+		# Viser gul eller blå tekst hvis vi slår eller har slått gold eller diamond time
+		if did_we_beat == "diamond":
+			best_time_label.add_theme_color_override("font_color", Color(0.173, 0.4, 0.784))
+			best_time_number.add_theme_color_override("font_color", Color(0.173, 0.4, 0.784))
+		elif did_we_beat == "gold":
+			best_time_label.add_theme_color_override("font_color", Color(0.824, 0.722, 0.302))
+			best_time_number.add_theme_color_override("font_color", Color(0.824, 0.722, 0.302))
 		
 		canvas_complete.visible = true
 	

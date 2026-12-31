@@ -1,4 +1,4 @@
-[gd_scene load_steps=101 format=3 uid="uid://ngj3qa1yihrq"]
+[gd_scene load_steps=107 format=3 uid="uid://ngj3qa1yihrq"]
 
 [ext_resource type="Script" uid="uid://bhj5j4a8ju0rv" path="res://scripts/player.gd" id="1_7n2kp"]
 [ext_resource type="Resource" uid="uid://bfbrjpvgikey5" path="res://data/DeafultMovementData.tres" id="2_tf3sn"]
@@ -14,7 +14,12 @@
 [ext_resource type="Texture2D" uid="uid://bvpv6m8gb0yik" path="res://assets/BushySprites.png" id="8_f1ej7"]
 [ext_resource type="PackedScene" uid="uid://cinjw0pef2fl3" path="res://explo/scenes/world-4/ex_tele_child.tscn" id="10_kxkxs"]
 [ext_resource type="AudioStream" uid="uid://wpade40052qq" path="res://assets/Sounds/death-1.wav" id="13_jej6c"]
+[ext_resource type="Shader" uid="uid://kyb5h1fsso21" path="res://explo/scripts/ex_world_color.gdshader" id="14_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://cnp3cpv2b73pu" path="res://assets/death_animation.png" id="14_oprun"]
+[ext_resource type="Texture2D" uid="uid://bfs04n06o0lfy" path="res://assets/color_maps/death_johnny.png" id="15_60mlk"]
+[ext_resource type="Texture2D" uid="uid://6oi55aq6b6tc" path="res://assets/color_maps/death_jeffrey.png" id="16_i4ail"]
+[ext_resource type="Texture2D" uid="uid://l05lva4eimgy" path="res://assets/color_maps/death_bushy.png" id="17_a38lo"]
+[ext_resource type="AudioStream" uid="uid://brad1vf7b0tes" path="res://assets/Sounds/spawn-1.wav" id="20_60mlk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eyipa"]
 atlas = ExtResource("3_v30qj")
@@ -429,6 +434,17 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="Curve" id="Curve_bx641"]
 _data = [Vector2(0, 0.527472), 0.0, 2.82051, 0, 0, Vector2(0.409091, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.07692, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ni07"]
+shader = ExtResource("14_4r5pv")
+shader_parameter/parent_id = 1
+shader_parameter/epsilon = 0.001
+shader_parameter/fyll_inn_ALLE_fargene = true
+shader_parameter/imageGRASS_MAIN = ExtResource("16_i4ail")
+shader_parameter/imageFALL = ExtResource("15_60mlk")
+shader_parameter/imageLAVA = ExtResource("17_a38lo")
+shader_parameter/imageSPACE = ExtResource("16_i4ail")
+shader_parameter/imageFIVE = ExtResource("16_i4ail")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
 atlas = ExtResource("14_oprun")
@@ -908,6 +924,7 @@ color = Color(0.92941177, 0.11764706, 0.14117648, 1)
 
 [node name="AnimatedDeath" type="AnimatedSprite2D" parent="."]
 visible = false
+material = SubResource("ShaderMaterial_4ni07")
 sprite_frames = SubResource("SpriteFrames_ha2mi")
 
 [node name="GroundPoofParticle" type="CPUParticles2D" parent="."]
@@ -1019,7 +1036,7 @@ scale_amount_curve = SubResource("Curve_f1ej7")
 color = Color(0.3764706, 0.6666667, 0, 1)
 
 [node name="LaunchDelay" type="Timer" parent="."]
-wait_time = 0.1
+wait_time = 0.05
 one_shot = true
 
 [node name="start_delay" type="Timer" parent="."]
@@ -1030,6 +1047,12 @@ one_shot = true
 [node name="AudioDeath" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_jej6c")
 volume_db = -6.24
+bus = &"Death"
+
+[node name="AudioSpawn" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("20_60mlk")
+volume_db = -6.42
 bus = &"Death"
 
 [connection signal="area_entered" from="HazardDetector" to="." method="_on_hazard_detector_area_entered"]

@@ -34,7 +34,8 @@ var free_mouse = false
 
 var PROJ = preload("res://explo/scenes/ex_projectile.tscn")
 
-var holding_proj
+var holding_proj: CharacterBody2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Events.pls_player_died.connect(disable_me)
@@ -107,7 +108,7 @@ func eject_proj():
 	audio_throw.play()
 
 
-func new_projectile():
+func new_projectile():	
 	var new_proj = PROJ.instantiate()
 	projectile_holder.add_child(new_proj)
 	
@@ -118,7 +119,8 @@ func new_projectile():
 	holding_proj.low_gravity = low_gravity
 	
 	holding_proj.global_position = spawn_point.global_position
-	
+
+
 func move_spawn_point(_is_in_physics, delta):
 	#var mouse = get_global_mouse_position()
 	var mouse = mouse_tracker.global_position
@@ -145,11 +147,10 @@ func move_spawn_point(_is_in_physics, delta):
 	#spawn_point.position = Vector2(-7, 0)
 	
 	holding_proj.global_position = spawn_point.global_position
-	
 	holding_proj.move_and_slide()
 	if holding_proj.is_on_wall():
 		holding_proj.apply_second_gravity(delta, true)
-	
+		
 	polygon_arrow.global_rotation = angle# + PI * 0.5
 	
 	#var org = get_viewport_transform().origin

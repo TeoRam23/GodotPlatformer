@@ -67,6 +67,7 @@ var prevelocity = Vector2(0.0, 0.0)
 @onready var start_delay: Timer = $start_delay
 
 @onready var audio_death: AudioStreamPlayer = $AudioDeath
+@onready var audio_spawn: AudioStreamPlayer = $AudioSpawn
 
 var first_frame = true
 
@@ -898,6 +899,8 @@ func starting_animation():
 	animated_death.play()
 	animated_death.process_mode = PROCESS_MODE_ALWAYS
 	
+	audio_spawn.play()
+	
 	get_tree().paused = true
 	VariableManager.pausing_disabled = true
 	start_delay.start()
@@ -921,7 +924,8 @@ func johnnify():
 		animated_sprite_2d = $SpriteHolder/AnimatedSprite2D
 		animated_sprite_2d.visible = true
 		animated_sprite_2d.use_parent_material = true
-		dead_particle.color = Color(0.929, 0.118, 0.141)
+		#dead_particle.color = Color(0.929, 0.118, 0.141)
+		animated_death.material.set("shader_parameter/parent_id", 1)
 		if show_switch_particles == true:
 			jeffrey_particle.emitting = true
 		invincible = false
@@ -931,7 +935,8 @@ func johnnify():
 		animated_sprite_2d = $SpriteHolder/AnimatedSprite2D
 		animated_sprite_2d.visible = true
 		animated_sprite_2d.use_parent_material = false
-		dead_particle.color = Color(0.263, 0.482, 0.851)
+		#dead_particle.color = Color(0.263, 0.482, 0.851)
+		animated_death.material.set("shader_parameter/parent_id", 2)
 		if show_switch_particles == true:
 			johnny_particle.emitting = true
 		invincible = false
@@ -940,7 +945,8 @@ func johnnify():
 		animated_sprite_2d.visible = false
 		animated_sprite_2d = $SpriteHolder/AnimatedSpriteBushy
 		animated_sprite_2d.visible = true
-		dead_particle.color = Color(0.376, 0.667, 0.0, 1.0)
+		#dead_particle.color = Color(0.376, 0.667, 0.0, 1.0)
+		animated_death.material.set("shader_parameter/parent_id", 3)
 		if show_switch_particles == true:
 			bushy_particle.emitting = true
 		invincible = true
